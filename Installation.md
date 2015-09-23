@@ -120,4 +120,4 @@
     $ php artisan vendor:publish --provider="Vsch\TranslationManager\ManagerServiceProvider" --tag=views
     ```
 
-    This will copy the views to your project under the `resources/views/vendor/laravel-translation-manager` directory. See: [Modifying the default Views](Configuration.html#modifying-the-default-views)
+    This will copy the views to your project under the `resources/views/vendor/laravel-translation-manager` directory. See: [Modifying the default Views](Configuration#modifying-the-default-views)
