@@ -1,0 +1,98 @@
+
+Once you have imported your translation (via buttons or command), you can view them in the web interface (on the url you defined the with the controller).
+You can click on a translation and an edit field will popup. All translations are saved when the edit dialog is closed unless it is closed with the cancel button. Clicking anywhere on the page outside the edit dialog will save the current changes.
+When a translation is not yet created in a different locale, you can also just edit it to create it.
+
+Using the buttons on the web interface, you can import/export the translations. For publishing translations, make sure your application can write to the language directory or optionally configure it to do in-database publishing using the cache by adding:
+
+The web interface lets you select the locale:
+
+1. for the web interface, that is used to display the translator web interface.
+2. the primary locale. Used to provide the source text and locale for translations. Also lists it as the first locale in the translation table.
+3. the translating locale, the one that you are currently translating, so it is moved to the second column in the translation table. You are free to edit any translation displayed on the page. Translation assistance is available to translate from the primary locale to the locale of the string you are editing.
+4. You can select which additional locales to display on the page by checking the locales and clicking on the 'Working Set' button to apply your selection. For convenience you can clear all via the "None" or set all via the "All" buttons.
+
+### Dashboard View
+
+Here you can see a summary by group what was deleted, changed or is missing in the translation files. The group is a link that will display its translations for editing.
+
+### Edit In Place
+
+The "Edit In Place" button will allow you to edit all Translation Manager web interface translation strings right in the page. If you want to try this mode you will need to publish the Translation Manager language files to your project so you can view and edit them in the web interface, as described in [Installation: step 10](Installation.html#step10).
+
+If you do not copy the package language files then all translation edit links will display as Empty and editing them will create an override in your project for the translation when you 'Publish' the group 'laravel-translation-manager::messages' or 'Publish All'.
+
+### Edit Pop-Up
+
+![Edit Pop-up Screenshot](images/ScreenShot_edit_popup.png)
+
+All changes to translations are done via this pop-up. It has convenience buttons to help with frequent operations.
+
+1. Save changes. Additionally you can click anywhere on the page to have your changes saved.
+
+2. Cancel. No changes are saved.
+
+3. Convert translation key to text. The resulting text will be the text of the translation key with . - _ changed to spaces and all words capitalized. Useful for generating text from keys quickly.
+
+	This button appears when editing the primary locale. For all others it is replaced by image 13. In this case it replaces the translation text with the translated text of the primary locale.
+
+	If the primary locale is a `choice()` format text then will attempt to create translated version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of 5. For all other languages just two: singular and plural for count of 2.
+
+4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will convert the translation key text to singular|plural. When editing any other locales will simply duplicate the entered text separated by | for manual editing.
+
+5. Capitalize every word
+
+6. Lowercase all text
+
+7. Copy text (simulated clipboard copy, value preserved as long as the page is not replaced).
+
+8. Paste text that was copied with 7.
+
+9. Restore text to what it was when the pop-up was opened.
+
+10. Restore text to last published or last imported value.
+
+11. Title shows: [locale] group.key that is being edited. Useful in 'in place edit' mode to find the translation id of some text on the page.
+
+12. Text editing area.
+
+13. Translate primary text to locale currently being edited. The button text shows {primary locale}->{editing locale}. The locale being edited can be any locale displayed on the page, does not have to be the one selected in the Translate locale selection. See 3. for details.
+
+### Suffixed Key Operations and Search
+
+Click on the panel to expand it.
+
+![Suffixed Key Operations](images/ScreenShot_suffixed_keyops.png)
+
+Enter keys you want to create/delete from the current group in the left text area, and optionally any suffixes you want to permute with the keys on the left. For example, keys: abc, def, ghi; with suffixes: 1,2,3 will create/delete: abc1, abc2, abc3, def1, def2, def3, ghi1, ghi2, ghi3.
+
+The search button displays the search dialog which will display translation strings and keys that contain the text being searched. You can use the '%' wildcard character in the search text to give you finer control, if you don't provide one the text you enter will be surrounded by '%'.
+
+You can edit the resulting translations directly in the search dialog results table or follow the group link to display the group's translation page.
+
+![Search](images/ScreenShot_search.png)
+
+### Wildcard Key Operations
+
+Click on the panel to expand it.
+
+Here you can copy/delete/move keys with an optional wildcard character *, but only as a suffix or a prefix. The corresponding source and destination strings must have the * use: as suffix, prefix or not used.
+
+The preview button will let you see what the patterns match and what the resulting operation will affect. Copy or Move will not affect destination keys that already exist.
+
+Example of preview/delete:
+
+![Wildcard Key Operations 1](images/ScreenShot_wildcard_keyops1.png)
+
+Example of preview/copy/move:
+
+![Wildcard Key Operations 2](images/ScreenShot_wildcard_keyops2.png)
+
+### Translation Helpers
+
+Click on the panel to expand it.
+
+Here you can translate between the primary locale and the translating locale.
+
+![Translation Helpers](images/ScreenShot_translation_helpers.png)
+
