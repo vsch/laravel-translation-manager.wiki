@@ -5,20 +5,30 @@ When a translation is not yet created in a different locale, you can also just e
 
 Using the buttons on the web interface, you can import/export the translations. For publishing translations, make sure your application can write to the language directory or optionally configure it to do in-database publishing using the cache by adding:
 
-The web interface lets you select the locale:
+![Locale Interface](images/ScreenShot_locale_interface.png) 
 
-1. for the web interface, that is used to display the translator web interface.
-2. the primary locale. Used to provide the source text and locale for translations. Also lists it as the first locale in the translation table.
-3. the translating locale, the one that you are currently translating, so it is moved to the second column in the translation table. You are free to edit any translation displayed on the page. Translation assistance is available to translate from the primary locale to the locale of the string you are editing.
-4. You can select which additional locales to display on the page by checking the locales and clicking on the 'Working Set' button to apply your selection. For convenience you can clear all via the "None" or set all via the "All" buttons.
+1. The web interface lets you select the locale:
+    1. for the web interface, that is used to display the translator web interface.
+    2. the primary locale. Used to provide the source text and locale for translations. Also lists it as the first locale in the translation table.
+    3. the translating locale, the one that you are currently translating, so it is moved to the second column in the translation table. You are free to edit any translation displayed on the page. Translation assistance is available to translate from the primary locale to the locale of the string you are editing.
+2. toggle edit in place mode. The "Edit In Place" mode will allow you to edit all Translation Manager web interface translation strings right in the page.
+3. You can select which additional locales to display on the page by checking the locales and clicking on the 'Working Set' button to apply your selection. For convenience you can clear all via the "None" or set all via the "All" buttons.
+4. Usage info options. This is only displayed if you have enabled the `log_key_usage_info` in your config file. This collects keys which are requested from the translation service. 
+    1. Set Usage Info, sets the currently selected options.
+    2. Show Usage Info, will gray out key names that have not been marked as used by the translation service since the last reset usage info was done.
+    3. Reset Usage Info, select this option and press the `Set Usage Info` button to reset all usage information. This step was deliberately made unusual and requiring two steps so that you don't accidentally erase the usage information.
 
-### Dashboard View
-
-Here you can see a summary by group what was deleted, changed or is missing in the translation files. The group is a link that will display its translations for editing.
+    It is recommended that you don't make the decision solely on this mechanism to delete keys. It is simply a guidance not a definitive statement that the translation key is not used. It may only be used in some rare condition that no one encountered. However, it is a good start to investigate whether some cleanup is needed.
 
 ### Edit In Place
 
 The "Edit In Place" button will allow you to edit all Translation Manager web interface translation strings right in the page. If you want to try this mode you will need to publish the Translation Manager language files to your project so you can view and edit them in the web interface, as described in [Installation: step 10](Installation.html#step10).
+
+You can also add this ability to your web pages but it will take a few modifications to the views. The instructions on how to do this are not yet complete but you can also see how the index.blade.php file generates buttons from `a` links and in forms. The future location of these instructions will be at [[Supporting In Place Edit Mode]]   
+                             
+### Dashboard View
+
+Here you can see a summary by group what was deleted, changed or is missing in the translation files. The group is a link that will display its translations for editing.
 
 If you do not copy the package language files then all translation edit links will display as Empty and editing them will create an override in your project for the translation when you 'Publish' the group 'laravel-translation-manager::messages' or 'Publish All'.
 
@@ -34,9 +44,9 @@ All changes to translations are done via this pop-up. It has convenience buttons
 
 3. Convert translation key to text. The resulting text will be the text of the translation key with . - _ changed to spaces and all words capitalized. Useful for generating text from keys quickly.
 
-	This button appears when editing the primary locale. For all others it is replaced by image 13. In this case it replaces the translation text with the translated text of the primary locale.
+    This button appears when editing the primary locale. For all others it is replaced by image 13. In this case it replaces the translation text with the translated text of the primary locale.
 
-	If the primary locale is a `choice()` format text then will attempt to create translated version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of 5. For all other languages just two: singular and plural for count of 2.
+    If the primary locale is a `choice()` format text then will attempt to create translated version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of 5. For all other languages just two: singular and plural for count of 2.
 
 4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will convert the translation key text to singular|plural. When editing any other locales will simply duplicate the entered text separated by | for manual editing.
 

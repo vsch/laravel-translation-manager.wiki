@@ -39,6 +39,8 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 
 These features were added since the code fork from the original `barryvdh/laravel-translation-manager` package:
 
+- ability to track translation group/key combinations that are used. Similar to tracking missing keys. Uses missing key lottery setting to minimize impact in production. Must be enabled in configuration. It is recommended that you don't make the decision solely on this mechanism to delete keys. It is simply a guidance not a definitive statement that the translation key is not used. It may only be used in some rare condition that no one encountered. However, it is a good start to investigate whether some cleanup is needed.
+
 - translation manager web-interface is now fully localized. Current version has English and Russian locales. Others can be easily added by adding package translation overrides in `app/lang/vendor/laravel-translation-manager/{locale}/messages.php` files and generating a pull request so that they could be incorporated into the package.
 
 - import was optimized to work well, even when connecting to a remote database server.
