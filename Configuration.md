@@ -16,3 +16,36 @@ The default configuration file also has entries for two packages whose translati
 ## Modifying the default Views
 
 If you published the views to your project in [Installation: step 11](Installation#step11) then you can customize them to your liking. The package view directory also contains a `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own master layout that the index.blade.php will extend so it can match your site's style.
+
+## Setting up alternate database connections
+
+If you want to be able to access multiple databases for the translation manager from one set of language files you can configure the `db_connections` option in the config file. Here is what I use to access the production server's translations from my local development environment:
+
+```php
+    /**
+     * @type array      list of alternate database connections with 
+     *                  their properties indexed by app()->environment() value,
+     *                  default connection settings are taken from config, 
+     *                  so only add alternate connections
+     *
+     *                  description is used to display the connection name, 
+     *                  default connection is displayed as 'default' in
+     *                  the web interface.
+     */
+    'db_connections' => array(
+        'local' => array(
+            'mysql_prd' => array(
+                'description' => 'production',
+                'indatabase_publish' => 2,
+            ),
+        ),
+    ),
+```
+
+The option is an array of environment names which in turn contain database connection names which list the options to use for that connection. 
+
+description
+:   the string to use in the web interface combo box to represent this connection.  If the description is empty or missing then the connection name will be used.
+
+indatabase_publish
+:   the setting for `indatabase_publish` to use for this connection. If this option is missing then the global configuration `indatabase_publish` will be used. Setting this value to 2, will write to the local translation files but leave the database in a state to serve changed translations from the cache. After deplyoing a new version of the application, with updated translation files on the servers, you should do an `Import` with `Only add new translations`. This will import any new translations and reset the cache.

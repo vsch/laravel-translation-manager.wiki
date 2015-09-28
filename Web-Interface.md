@@ -5,12 +5,15 @@ When a translation is not yet created in a different locale, you can also just e
 
 Using the buttons on the web interface, you can import/export the translations. For publishing translations, make sure your application can write to the language directory or optionally configure it to do in-database publishing using the cache by adding:
 
+### Database, Locales and Working Set
+
 ![Locale Interface](images/ScreenShot_locale_interface.png) 
 
-1. The web interface lets you select the locale:
-    1. for the web interface, that is used to display the translator web interface.
-    2. the primary locale. Used to provide the source text and locale for translations. Also lists it as the first locale in the translation table.
-    3. the translating locale, the one that you are currently translating, so it is moved to the second column in the translation table. You are free to edit any translation displayed on the page. Translation assistance is available to translate from the primary locale to the locale of the string you are editing.
+1. The web interface lets you select alternate database connection. To setup alternate connections see: [[Configuration]]. This element will only be displayed if at least one alternate connection is defined and the current user has the `admin_translations` ability. See: [Installation step 8](Installation#step8)
+2. The web interface lets you select the locales used in the interface.
+    1. interface: locale used to display the translator web interface.
+    2. translate: locale that you are currently translating, so it is moved to the second column in the translation table. You are free to edit any translation displayed on the page. Translation assistance is available to translate from the primary locale to the locale of the string you are editing.
+    3. primary: the locale used to provide the source text and locale for translations. Also lists it as the first locale in the translation table.
 2. toggle edit in place mode. The "Edit In Place" mode will allow you to edit all Translation Manager web interface translation strings right in the page.
 3. You can select which additional locales to display on the page by checking the locales and clicking on the 'Working Set' button to apply your selection. For convenience you can clear all via the "None" or set all via the "All" buttons.
 4. Usage info options. This is only displayed if you have enabled the `log_key_usage_info` in your config file. This collects keys which are requested from the translation service. 
@@ -31,6 +34,12 @@ You can also add this ability to your web pages but it will take a few modificat
 Here you can see a summary by group what was deleted, changed or is missing in the translation files. The group is a link that will display its translations for editing.
 
 If you do not copy the package language files then all translation edit links will display as Empty and editing them will create an override in your project for the translation when you 'Publish' the group 'laravel-translation-manager::messages' or 'Publish All'.
+
+### Translation filters
+
+![Edit Pop-up Screenshot](images/ScreenShot_translation_filters.png)
+
+These will let you filter the translation rows so you can quickly locate specific translations. By default all translations are shown.
 
 ### Edit Pop-Up
 
@@ -68,7 +77,7 @@ All changes to translations are done via this pop-up. It has convenience buttons
 
 13. Translate primary text to locale currently being edited. The button text shows {primary locale}->{editing locale}. The locale being edited can be any locale displayed on the page, does not have to be the one selected in the Translate locale selection. See 3. for details.
 
-### Suffixed Key Operations and Search
+### Suffixed Key Operations
 
 Click on the panel to expand it.
 
@@ -89,6 +98,8 @@ Click on the panel to expand it.
 Here you can copy/delete/move keys with an optional wildcard character *, but only as a suffix or a prefix. The corresponding source and destination strings must have the * use: as suffix, prefix or not used.
 
 The preview button will let you see what the patterns match and what the resulting operation will affect. Copy or Move will not affect destination keys that already exist.
+
+You can specify a key with a group, if no group given then the current group will be used. This way you can copy/move keys between groups.
 
 Example of preview/delete:
 
