@@ -48,4 +48,8 @@ description
 :   the string to use in the web interface combo box to represent this connection.  If the description is empty or missing then the connection name will be used.
 
 indatabase_publish
-:   the setting for `indatabase_publish` to use for this connection. If this option is missing then the global configuration `indatabase_publish` will be used. Setting this value to 2, will write to the local translation files but leave the database in a state to serve changed translations from the cache. After deplyoing a new version of the application, with updated translation files on the servers, you should do an `Import` with `Only add new translations`. This will import any new translations and reset the cache.
+:   the setting for `indatabase_publish` to use for this connection. If this option is missing then the global configuration `indatabase_publish` will be used. Setting this value to 2, will write to the local translation files but leave the database in a state to serve changed translations from the cache. Note that with `indatabase_publish` set to 1 or 2 publishing will not reset the changed flag for translations and these will continue to show up in the dashboard as `changed`.
+
+    * After updating the remote translations you need to go into translations page on the remote server and do a `publish all` so that either the files or the cache is updated with new translations. 
+    
+    * After deplyoing a new version of the application, with updated translation files on the servers, you should do an `Import` with `Only add new translations`. This will import any new translations and reset the cache.
