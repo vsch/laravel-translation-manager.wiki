@@ -4,8 +4,7 @@ By default the primary locale is `en`. The primary locale determines what langua
 
 By default the configuration will load all translations found in the standard Laravel locations. In the table below {vendor}, {package}, {locale}, {group} are placeholders for their corresponding values referring to vendor name, package name, locale string and translation group. The translation group will consist of optional sub-directory tree and the file name, allowing you to organize your translation files.
 
-|Location|
-|Description|
+|Location<br>Description|
 |:--------|
 |`/resources/lang/{locale}/{group}.php`|
 |Standard project translation files|
