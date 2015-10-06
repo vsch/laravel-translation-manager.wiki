@@ -19,7 +19,7 @@ The default configuration file also has entries for two packages whose translati
 
 ## Modifying the default Views
 
-If you published the views to your project in [[Installation: step 11|Installation#11]] then you can customize them to your liking. The package view directory also contains a `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own master layout that the index.blade.php will extend so it can match your site's style.
+If you published the views to your project in [[Installation: step 11|Installation#step11]] then you can customize them to your liking. The package view directory also contains a `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own master layout that the index.blade.php will extend so it can match your site's style.
 
 ## Setting up alternate database connections
 
