@@ -4,18 +4,23 @@ By default the primary locale is `en`. The primary locale determines what langua
 
 By default the configuration will load all translations found in the standard Laravel locations. In the table below {vendor}, {package}, {locale}, {group} are placeholders for their corresponding values referring to vendor name, package name, locale string and translation group. The translation group will consist of optional sub-directory tree and the file name, allowing you to organize your translation files.
 
-|Location|Description|
-|--------|-----------|
-|`/resources/lang/{locale}/{group}.php`|Standard project translation files|
-|`/resources/lang/vendor/{package}/{locale}/{group}.php`|Package translation override files.|
-|`/workbench/{vendor}/{package}/resources/lang/{locale}/{group}.php`|Translation files for packages that you are developing in the current project. Laravel 4.2 style but the directory layout updated to version 5 standard. These will have a group prefix of `wbn:` in the database and web interface to distinguish them from the standard Laravel package namespaces.|
-|`/vendor/{vendor}/{package}/resources/lang/{locale}/{group}.php`|Translation files for packages that are dependents of your project. By default no translation files are loaded from this section. You will need to edit the configuration file for the 'vendor' section and list the packages you want to include in the 'include' array in the form 'vendor/package'.  These will have a group prefix of `vnd:` in the database and web interface to distinguish them from the standard Laravel package namespaces|
+|Location|
+|Description|
+|:--------|
+|`/resources/lang/{locale}/{group}.php`|
+|Standard project translation files|
+|`/resources/lang/vendor/{package}/{locale}/{group}.php`|
+|Package translation override files.|
+|`/workbench/{vendor}/{package}/resources/lang/{locale}/{group}.php`|
+|Translation files for packages that you are developing in the current project. Laravel 4.2 style but the directory layout updated to version 5 standard. These will have a group prefix of `wbn:` in the database and web interface to distinguish them from the standard Laravel package namespaces.|
+|`/vendor/{vendor}/{package}/resources/lang/{locale}/{group}.php`|
+|Translation files for packages that are dependents of your project. By default no translation files are loaded from this section. You will need to edit the configuration file for the 'vendor' section and list the packages you want to include in the 'include' array in the form 'vendor/package'.  These will have a group prefix of `vnd:` in the database and web interface to distinguish them from the standard Laravel package namespaces|
 
 The default configuration file also has entries for two packages whose translation files' location and naming convention does not follow Laravel conventions and require more tweaking to allow import/export of their language files. These non-standard layouts can only be included in the `wbn:` or `vnd:` prefixed namespaces.
 
 ## Modifying the default Views
 
-If you published the views to your project in [Installation: step 11](Installation#step11) then you can customize them to your liking. The package view directory also contains a `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own master layout that the index.blade.php will extend so it can match your site's style.
+If you published the views to your project in [[Installation#step11|Installation: step 11]] then you can customize them to your liking. The package view directory also contains a `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own master layout that the index.blade.php will extend so it can match your site's style.
 
 ## Setting up alternate database connections
 
