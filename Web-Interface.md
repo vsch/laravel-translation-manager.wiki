@@ -9,7 +9,7 @@ Using the buttons on the web interface, you can import/export the translations. 
 
 ![Locale Interface](images/ScreenShot_locale_interface.png) 
 
-1. The web interface lets you select alternate database connection. To setup alternate connections see: [[Configuration]]. This element will only be displayed if at least one alternate connection is defined and the current user has the `admin_translations` ability. See: [Installation step 8](Installation#step8)
+1. The web interface lets you select alternate database connection. To setup alternate connections see: [[Configuration]]. This element will only be displayed if at least one alternate connection is defined and the current user has the `admin_translations` ability. See: [[Installation: step 8|Installation#step8]]
 2. The web interface lets you select the locales used in the interface.
     1. interface: locale used to display the translator web interface.
     2. translate: locale that you are currently translating, so it is moved to the second column in the translation table. You are free to edit any translation displayed on the page. Translation assistance is available to translate from the primary locale to the locale of the string you are editing.
@@ -25,7 +25,7 @@ Using the buttons on the web interface, you can import/export the translations. 
 
 ### Edit In Place
 
-The "Edit In Place" button will allow you to edit all Translation Manager web interface translation strings right in the page. If you want to try this mode you will need to publish the Translation Manager language files to your project so you can view and edit them in the web interface, as described in [Installation: step 10](Installation.html#step10).
+The "Edit In Place" button will allow you to edit all Translation Manager web interface translation strings right in the page. If you want to try this mode you will need to publish the Translation Manager language files to your project so you can view and edit them in the web interface, as described in [[Installation: step 10|Installation#step10]].
 
 You can also add this ability to your web pages but it will take a few modifications to the views. The instructions on how to do this are not yet complete but you can also see how the index.blade.php file generates buttons from `a` links and in forms. The future location of these instructions will be at [[Supporting In Place Edit Mode]]   
                              
@@ -71,7 +71,7 @@ All changes to translations are done via this pop-up. It has convenience buttons
 
 10. Restore text to last published or last imported value.
 
-11. Title shows: [locale] group.key that is being edited. Useful in 'in place edit' mode to find the translation id of some text on the page.
+11. Title shows: `[locale] group.key` that is being edited. Useful in 'in place edit' mode to find the translation id of some text on the page.
 
 12. Text editing area.
 

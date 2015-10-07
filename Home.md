@@ -17,8 +17,8 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - [[Installation]]
 - [[Configuration]]
 - [[Artisan Commands]]
-- [Features](#features)
-- [Yandex Translation Supported Languages](#yandex-translation-supported-languages)
+- [[Features|#features]]
+- [[Yandex Translation Supported Languages|#yandex-translation-supported-languages]]
 - [[To Do]]
 - [[History and Origins]]
 
@@ -31,13 +31,15 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - configurable export format for quoting, sorting of translation keys.
 - preserve multi-line comments and doc comments and empty array() values for first level keys on export.
 - allow in-database translations to override the ones in the language files. Used to update translations on server clusters where updating translation files is not possible (like AWS EC2) or would cause server code to be out of sync.
-- assisted translation with Yandex API integrated into the web interface that handle choice type translations and preserve replacement parameters. [Yandex Translation Supported Languages](#yandex-translation-supported-languages)
+- assisted translation with Yandex API integrated into the web interface that handle choice type translations and preserve replacement parameters. [[Yandex Translation Supported Languages|#yandex-translation-supported-languages]]
 - auto-translate empty translations.
 - allow editing in place of translation strings right in your web pages. This may require some rework of your blade/php view files.
 
 ### New Features
 
 These features were added since the code fork from the original `barryvdh/laravel-translation-manager` package:
+
+- ability to manage translations on remote databases so that production server translation can be managed from a dev environment. See [[Configuration: Setting up alternate database connections|Configuration#setting-up-alternate-database-connections]] 
 
 - ability to track translation group/key combinations that are used. Similar to tracking missing keys. Uses missing key lottery setting to minimize impact in production. Must be enabled in configuration. It is recommended that you don't make the decision solely on this mechanism to delete keys. It is simply a guidance not a definitive statement that the translation key is not used. It may only be used in some rare condition that no one encountered. However, it is a good start to investigate whether some cleanup is needed.
 
