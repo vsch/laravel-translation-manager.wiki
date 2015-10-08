@@ -1,5 +1,7 @@
 
-You can also use the commands below.
+You can use artisan commands to do some translation management.
+
+When providing a `<group>` to a command for groups representing nested directories in the language locale, you can use either the L5 `/` or the L4 `.` for separating directory names. (Since version 2.0.30 for L5 or 1.0.30 for L4) In translation manager database groups always have `.` separator between directories.
 
 ### Import command
 
@@ -22,6 +24,8 @@ This can be done through the web interface, or via an Artisan command.
 ```bash
 $ php artisan translations:find
 ```
+
+**Please keep in mind that this functionality has not been updated from the original and may work poorly or not at all. If you are interested in using it please let me know <vladimir.schneider@gmail.com> and I will give it some much needed attention.** 
 
 ### Export command
 
