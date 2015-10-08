@@ -8,11 +8,11 @@ By default the configuration will load all translations found in the standard La
 |:--------|
 |`/resources/lang/{locale}/{group}.php`|
 |Standard project translation files|
-|`/resources/lang/vendor/{package}/{locale}/{group}.php`|
+|`/resources/lang/vendor/{package}/{locale}/{group}`|
 |Package translation override files.|
-|`/workbench/{vendor}/{package}/resources/lang/{locale}/{group}.php`|
+|`/workbench/{vendor}/{package}/resources/lang/{locale}/{group}`|
 |Translation files for packages that you are developing in the current project. Laravel 4.2 style but the directory layout updated to version 5 standard. These will have a group prefix of `wbn:` in the database and web interface to distinguish them from the standard Laravel package namespaces.|
-|`/vendor/{vendor}/{package}/resources/lang/{locale}/{group}.php`|
+|`/vendor/{vendor}/{package}/resources/lang/{locale}/{group}`|
 |Translation files for packages that are dependents of your project. By default no translation files are loaded from this section. You will need to edit the configuration file for the 'vendor' section and list the packages you want to include in the 'include' array in the form 'vendor/package'.  These will have a group prefix of `vnd:` in the database and web interface to distinguish them from the standard Laravel package namespaces|
 
 The default configuration file also has entries for two packages whose translation files' location and naming convention does not follow Laravel conventions and require more tweaking to allow import/export of their language files. These non-standard layouts can only be included in the `wbn:` or `vnd:` prefixed namespaces.
