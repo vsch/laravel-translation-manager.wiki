@@ -31,7 +31,7 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - configurable export format for quoting, sorting of translation keys.
 - preserve multi-line comments and doc comments and empty array() values for first level keys on export.
 - allow in-database translations to override the ones in the language files. Used to update translations on server clusters where updating translation files is not possible (like AWS EC2) or would cause server code to be out of sync.
-- assisted translation with Yandex API integrated into the web interface that handle choice type translations and preserve replacement parameters. [[Yandex Translation Supported Languages|#yandex-translation-supported-languages]]
+- assisted translation with Yandex API integrated into the web interface that handle choice type translations and preserve replacement parameters. [Yandex Translation Supported Languages](#yandex-translation-supported-languages)
 - auto-translate empty translations.
 - allow editing in place of translation strings right in your web pages. This may require some rework of your blade/php view files.
 
