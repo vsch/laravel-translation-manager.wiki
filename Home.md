@@ -17,8 +17,8 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - [[Installation]] (For Laravel 4.2 [[Installation 4.2]])
 - [[Configuration]] (For Laravel 4.2 [[Configuration 4.2]])
 - [[Artisan Commands]]
-- [[Features|#features]]
-- [[Yandex Translation Supported Languages|#yandex-translation-supported-languages]]
+- [Features](#features)
+- [Yandex Translation Supported Languages](#yandex-translation-supported-languages)
 - [[To Do]]
 - [[History and Origins]]
 
