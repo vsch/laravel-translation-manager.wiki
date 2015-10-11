@@ -9,7 +9,7 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - Publish all translations back to the translation files or cache if in production environment where writing of files is not an option.
 - Optionally: Download zipped translations. The zip archive will contain the files that would be exported to the resources/lang directory so it is easy to replace translations on your development system without being able to write files in productions or connect your local system to production database.
 
-![Translation Manager Screenshot](https://github.com/vsch/laravel-translation-manager/wiki/images/ScreenShot_main.png)
+![Translation Manager Screenshot](images/ScreenShot_main.png)
 
                                    
 ## Table of Contents 
@@ -21,8 +21,8 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - [Yandex Translation Supported Languages](#yandex-translation-supported-languages)
 - [[To Do]]
 - [[History and Origins]]
-
-## Features
+                                                                                
+## Features                                            
 
 - import language files with options to add new translations, replace old ones or a clean start with import.
 - export translations from the database to language files one group at a time or all groups at once.
@@ -38,7 +38,7 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 ### New Features
 
 These features were added since the code fork from the original `barryvdh/laravel-translation-manager` package:
-
+               
 - ability to manage translations on remote databases so that production server translation can be managed from a dev environment. See [[Configuration: Setting up alternate database connections|Configuration#setting-up-alternate-database-connections]] 
 
 - ability to track translation group/key combinations that are used. Similar to tracking missing keys. Uses missing key lottery setting to minimize impact in production. Must be enabled in configuration. It is recommended that you don't make the decision solely on this mechanism to delete keys. It is simply a guidance not a definitive statement that the translation key is not used. It may only be used in some rare condition that no one encountered. However, it is a good start to investigate whether some cleanup is needed.
