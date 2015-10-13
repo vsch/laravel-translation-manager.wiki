@@ -10,7 +10,6 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - Optionally: Download zipped translations. The zip archive will contain the files that would be exported to the resources/lang directory so it is easy to replace translations on your development system without being able to write files in productions or connect your local system to production database.
 
 ![Translation Manager Screenshot](images/ScreenShot_main.png)
-
                                    
 ## Table of Contents 
 - [[Web Interface]]
@@ -56,8 +55,8 @@ These features were added since the code fork from the original `barryvdh/larave
 - publishing translations on production systems where updating translation files would only update a single server, can be configured to use the cache for serving up the modified translations. This allows translations to be updated live without having to redeploy a new version of the language files.
 
 - Translation service can be put into 'in place edit' mode that enables editing of translations where they appear on the page.
-	- this eliminates the need to peruse code to find the translation group/key combination that is used for the resulting string and then looking for it in the translation files or in the web interface. Simply enable in-place editing mode and click on the errant string you wish to edit.
-  	- This functionality may require some editing of view files to handle: string values that should not be links because they are not shown or are used for HTML attribute values, `<button>` contents that don't display links and other edge cases.
+    - this eliminates the need to peruse code to find the translation group/key combination that is used for the resulting string and then looking for it in the translation files or in the web interface. Simply enable in-place editing mode and click on the errant string you wish to edit.
+    - This functionality may require some editing of view files to handle: string values that should not be links because they are not shown or are used for HTML attribute values, `<button>` contents that don't display links and other edge cases.
 
 - changes to database translations that have not been published show a colour coded difference between previously published/imported translations and current unpublished changes.
 
@@ -67,7 +66,7 @@ These features were added since the code fork from the original `barryvdh/larave
 
 - handling package translation overrides located in `resources/lang/vendor/{package}/{locale}`
 
-- handling of translation files in subdirectories both the  `resources/lang/{locale}/` and package override translations in `resources/lang/vendor/{package}/{locale}` to allow managing package translation overrides.
+- handling of translation files in subdirectories both the `resources/lang/{locale}/` and package override translations in `resources/lang/vendor/{package}/{locale}` to allow managing package translation overrides.
 
 - missing translation key logging that can be used in a production environment by setting 1 of N sessions to actually log missing translations. Since checking for missing translation requires hitting the database for every translation, it can be a heavy load on the DB server. This configuration setting allows randomly selecting 1 of N user sessions to be marked as checking for missing translations allowing the benefit of finding missing translations while reducing the load burden on the server.
 
@@ -76,10 +75,10 @@ These features were added since the code fork from the original `barryvdh/larave
 - Yandex translation API for assisting in the translation process.
 
 - extra buttons added to the bootstrap x-edit component for frequent operations:
-  	- change case of translation or selection within translation: lowercase, first cap
-  	- create plural forms for use in `choice()`, currently English is automatically created and Russian will do its best by using Yandex translator to derive the plural forms.
-  	- recall translation text from last saved or last published.
-  	- simulated copy/paste buttons. Work only if the page is not reloaded and only within the translation edit dialog.
+    - change case of translation or selection within translation: lowercase, first cap
+    - create plural forms for use in `choice()`, currently English is automatically created and Russian will do its best by using Yandex translator to derive the plural forms.
+    - recall translation text from last saved or last published.
+    - simulated copy/paste buttons. Work only if the page is not reloaded and only within the translation edit dialog.
 
 - moved the delete translation icon before the translation key instead of after the last translation because for large number of locales it was impossible to know which key was going to be marked for deletion.
 
