@@ -33,13 +33,15 @@ You can also add this ability to your web pages but it will take a few modificat
 
 Here you can see a summary by group what was deleted, changed or is missing in the translation files. The group is a link that will display its translations for editing.
 
-If you do not copy the package language files then all translation edit links will display as Empty and editing them will create an override in your project for the translation when you 'Publish' the group 'laravel-translation-manager::messages' or 'Publish All'.
+If you do not copy the package language files then all translation edit links will display as Empty and editing them will create an override in your project for the translation when you 'Publish' the group 'laravel-translation-manager::messages' or 'Publish All'.           
 
 ### Translation filters
 
 ![Edit Pop-up Screenshot](images/ScreenShot_translation_filters.png)
 
 These will let you filter the translation rows so you can quickly locate specific translations. By default all translations are shown.
+
+The `key RegEx` text box will filter out any translations whose keys do not match the pattern in the text box. Blank will match all keys.
 
 ### Edit Pop-Up
 
@@ -49,7 +51,7 @@ All changes to translations are done via this pop-up. It has convenience buttons
 
 1. Save changes. Additionally you can click anywhere on the page to have your changes saved.
 
-2. Cancel. No changes are saved.
+2. Cancel. No changes are saved.                                                  
 
 3. Convert translation key to text. The resulting text will be the text of the translation key with . - _ changed to spaces and all words capitalized. Useful for generating text from keys quickly.
 
