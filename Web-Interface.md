@@ -41,7 +41,7 @@ If you do not copy the package language files then all translation edit links wi
 
 These will let you filter the translation rows so you can quickly locate specific translations. By default all translations are shown.
 
-The `key RegEx` text box will filter out any translations whose keys do not match the pattern in the text box. Blank will match all keys.
+The `key RegEx` text box will filter out any translations whose key does not match the regular expression pattern in the text box. Blank will match all keys.
 
 ### Edit Pop-Up
 
