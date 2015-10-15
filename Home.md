@@ -20,7 +20,7 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 - [Yandex Translation Supported Languages](#yandex-translation-supported-languages)
 - [[To Do]]
 - [[History and Origins]]
-                                                                                
+
 ## Features                                            
 
 - import language files with options to add new translations, replace old ones or a clean start with import.
