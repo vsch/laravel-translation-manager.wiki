@@ -33,8 +33,6 @@ You can also add this ability to your web pages but it will take a few modificat
 
 Here you can see a summary by group what was deleted, changed or is missing in the translation files. The group is a link that will display its translations for editing.
 
-If you do not copy the package language files then all translation edit links will display as Empty and editing them will create an override in your project for the translation when you 'Publish' the group 'laravel-translation-manager::messages' or 'Publish All'.           
-
 ### Translation filters
 
 ![Edit Pop-up Screenshot](images/ScreenShot_translation_filters.png)
