@@ -97,7 +97,7 @@ Click on the panel to expand it.
 
 Here you can copy/delete/move keys with an optional wildcard character *, but only as a suffix or a prefix. The corresponding source and destination strings must have the * use: as suffix, prefix or not used.
 
-The preview button will let you see what the patterns match and what the resulting operation will affect. Copy or Move will not affect destination keys that already exist.
+The preview button will let you see what the patterns match and what the resulting operation will affect. Copy or Move will delete destination keys that already exist and replace them with the new copied/moved keys.
 
 You can specify a key with a group, if no group given then the current group will be used. This way you can copy/move keys between groups.
 
