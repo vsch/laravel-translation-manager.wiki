@@ -5,55 +5,57 @@
     "require": {
         "vsch/laravel-translation-manager": "~2.0"
     }
-    ```        
+    ```
 
     - if you are not going to be customizing the web interface it is highly recommended that you add automatic asset publishing for this package after upgrade in your project's composer.json:
 
     ```json
     "scripts": {
         "post-update-cmd": [
-            ... other suff ... 
+            ... other suff ...
             "php artisan vendor:publish --provider=\"Vsch\\TranslationManager\\ManagerServiceProvider\" --tag=public",
-            ... other suff ... 
+            ... other suff ...
         ]
     },
     ```
-    
+
     Otherwise a future update, that needs new assets, will not work properly. composer does not run post-update scripts of packages.
 
     Here is a full scripts section of a standard Laravel 5.1 project composer.json should look like after the change.
 
     ```json
-    "scripts": {
-        "post-install-cmd": [
-            "php artisan clear-compiled",
-            "php artisan optimize"
-        ],
-        "pre-update-cmd": [
-            "php artisan clear-compiled"
-        ],
-        "post-update-cmd": [
-            "php artisan ide-helper:generate",
-            "php artisan vendor:publish --provider=\"Vsch\\TranslationManager\\ManagerServiceProvider\" --tag=public --force",
-            "php artisan optimize"
-        ],
-        "post-root-package-install": [
-            "php -r \"copy('.env.example', '.env');\""
-        ],
-        "post-create-project-cmd": [
-            "php artisan key:generate"
-        ]
-    },
+    {
+        "scripts": {
+            "post-install-cmd": [
+                "php artisan clear-compiled",
+                "php artisan optimize"
+            ],
+            "pre-update-cmd": [
+                "php artisan clear-compiled"
+            ],
+            "post-update-cmd": [
+                "php artisan ide-helper:generate",
+                "php artisan vendor:publish --provider=\"Vsch\\TranslationManager\\ManagerServiceProvider\" --tag=public --force",
+                "php artisan optimize"
+            ],
+            "post-root-package-install": [
+                "php -r \"copy('.env.example', '.env');\""
+            ],
+            "post-create-project-cmd": [
+                "php artisan key:generate"
+            ]
+        }
+    }
     ```
 
 2. After updating composer, add the ServiceProviders to the providers array in config/app.php and comment out the original TranslationServiceProvider:
 
     ```php
-    //Illuminate\Translation\TranslationServiceProvider::class,
-    Vsch\UserPrivilegeMapper\UserPrivilegeMapperServiceProvider::class,
-    Vsch\TranslationManager\ManagerServiceProvider::class,
-    Vsch\TranslationManager\TranslationServiceProvider::class,
-    Collective\Html\HtmlServiceProvider::class,
+        //Illuminate\Translation\TranslationServiceProvider::class,
+        Vsch\UserPrivilegeMapper\UserPrivilegeMapperServiceProvider::class,
+        Vsch\TranslationManager\ManagerServiceProvider::class,
+        Vsch\TranslationManager\TranslationServiceProvider::class,
+        Collective\Html\HtmlServiceProvider::class,
     ```
 
     The TranslationServiceProvider is an extension to the standard functionality and is required in order for the web interface to work properly. It is backward compatible with the existing Translator since it is a subclass of it and only overrides implementation for new features.
@@ -90,6 +92,7 @@
 8. <a name="step8"></a>TranslationManager uses the vsch/user-privilege-mapper package that creates a mapping layer between your User model implementation and the need to test user privileges without knowing the implementation. You need to name privileges for the UserPrivilegeMapper via the Laravel macro mechanism. This should be done in the initialization files. A good place is the app/Providers/AppServiceProvider.php file, add the following to boot() function, if your User model has is_admin and is_editor attributes to identify users that have Admin and Editor privileges or just `return true` in both cases if you don't have any way of determining user privileges:
 
     ```php
+    <?php
     \UserCan::macro("admin_translations", function ()
     {
         return ($user = Auth::user()) && $user->is_admin;
@@ -100,6 +103,7 @@
     {
         return ($user = Auth::user()) && ($user->is_admin || $user->is_editor);
     });
+    ?>
     ```
 
     In this example the User model implements two attributes: is_admin and is_editor. The admin user is allowed to manage translations: import, delete, export, etc., the editor user can only edit existing translations. However, both of these users will always log missing translation keys so that any missing translations will be visible to them instead of relying on the missing key lottery settings.
