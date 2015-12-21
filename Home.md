@@ -66,21 +66,21 @@ This package is used to comfortably manage, view, edit and translate Laravel lan
 
 You can find an up to date list here: <https://tech.yandex.com/translate/doc/dg/concepts/langs-docpage/>
 
-|Language |Locale |Language |Locale |Language |Locale |
-|--------------|--------------|--------------|--------------|--------------|--------------|
-|Albanian |sq |French |fr |Norwegian |no |
-|Arabian |ar |Georgian |ka |Polish |pl |
-|Armenian |hy |German |de |Portuguese |pt |
-|Azeri |az |Greek |el |Romanian |ro |
-|Belarusian |be |Hebrew |he |Russian |ru |
-|Bosnian |bs |Hungarian |hu |Spanish |es |
-|Bulgarian |bg |Icelandic |is |Serbian |sr |
-|Catalan |ca |Indonesian |id |Slovak |sk |
-|Croatian |hr |Italian |it |Slovenian |sl |
-|Czech |cs |Japanese |ja |Swedish |sv |
-|Chinese |zh |Korean |ko |Thai |th |
-|Danish |da |Latvian |lv |Turkish |tr |
-|Dutch |nl |Lithuanian |lt |Ukrainian |uk |
-|English |en |Macedonian |mk |Vietnamese |vi |
-|Estonian |et |Malay |ms | ||
-|Finnish |fi |Maltese |mt | ||
+| Language       | Locale         | Language       | Locale         | Language       | Locale         |
+| -------------- | -------------- | -------------- | -------------- | -------------- | -------------- |
+| Albanian       | sq             | French         | fr             | Norwegian      | no             |
+| Arabian        | ar             | Georgian       | ka             | Polish         | pl             |
+| Armenian       | hy             | German         | de             | Portuguese     | pt             |
+| Azeri          | az             | Greek          | el             | Romanian       | ro             |
+| Belarusian     | be             | Hebrew         | he             | Russian        | ru             |
+| Bosnian        | bs             | Hungarian      | hu             | Spanish        | es             |
+| Bulgarian      | bg             | Icelandic      | is             | Serbian        | sr             |
+| Catalan        | ca             | Indonesian     | id             | Slovak         | sk             |
+| Croatian       | hr             | Italian        | it             | Slovenian      | sl             |
+| Czech          | cs             | Japanese       | ja             | Swedish        | sv             |
+| Chinese        | zh             | Korean         | ko             | Thai           | th             |
+| Danish         | da             | Latvian        | lv             | Turkish        | tr             |
+| Dutch          | nl             | Lithuanian     | lt             | Ukrainian      | uk             |
+| English        | en             | Macedonian     | mk             | Vietnamese     | vi             |
+| Estonian       | et             | Malay          | ms             |                |                |
+| Finnish        | fi             | Maltese        | mt             |                |                |
