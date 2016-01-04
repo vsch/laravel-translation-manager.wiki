@@ -75,7 +75,7 @@
     $ php artisan migrate
     ```
 
-5. <a name="publish-config"></a>You need to publish the config file for this package. This will add the file `config/laravel-translation-manager.php`
+5. <a id="publish-config"></a>You need to publish the config file for this package. This will add the file `config/laravel-translation-manager.php`
 
     ```bash
     $ php artisan vendor:publish --provider="Vsch\TranslationManager\ManagerServiceProvider" --tag=config
@@ -89,7 +89,7 @@
 
 7. By default the web interface of the translation manager is available at `http://yourdomain.com/translations`. You can change this in the configuration file.
 
-8. <a name="step8"></a>TranslationManager uses the vsch/user-privilege-mapper package that creates a mapping layer between your User model implementation and the need to test user privileges without knowing the implementation. You need to name privileges for the UserPrivilegeMapper via the Laravel macro mechanism. This should be done in the initialization files. A good place is the app/Providers/AppServiceProvider.php file, add the following to boot() function, if your User model has is_admin and is_editor attributes to identify users that have Admin and Editor privileges or just `return true` in both cases if you don't have any way of determining user privileges:
+8. <a id="step8"></a>TranslationManager uses the vsch/user-privilege-mapper package that creates a mapping layer between your User model implementation and the need to test user privileges without knowing the implementation. You need to name privileges for the UserPrivilegeMapper via the Laravel macro mechanism. This should be done in the initialization files. A good place is the app/Providers/AppServiceProvider.php file, add the following to boot() function, if your User model has is_admin and is_editor attributes to identify users that have Admin and Editor privileges or just `return true` in both cases if you don't have any way of determining user privileges:
 
     ```php
     <?php
@@ -110,7 +110,7 @@
 
 9. Yandex assisted translations requires setting the `yandex_translator_key` to your Yandex API key in the `config/laravel-translation-manager.php` file, it is free to get and use. See: <https://tech.yandex.com/translate/>
 
-10. <a name="step10"></a>If you want to override the Translation Manager web interface translations or add another locale you will need to publish the language files to your project by executing:
+10. <a id="step10"></a>If you want to override the Translation Manager web interface translations or add another locale you will need to publish the language files to your project by executing:
 
     ```bash
     $ php artisan vendor:publish --provider="Vsch\TranslationManager\ManagerServiceProvider" --tag=lang
@@ -118,7 +118,7 @@
 
     This will copy the translations to your project and allow you to view/edit them in the translation manager web interface.
 
-11. <a name="step11"></a>If you want to customize views for the Translation Manager web interface you will need to publish the views to your project by executing:
+11. <a id="step11"></a>If you want to customize views for the Translation Manager web interface you will need to publish the views to your project by executing:
 
     ```bash
     $ php artisan vendor:publish --provider="Vsch\TranslationManager\ManagerServiceProvider" --tag=views
