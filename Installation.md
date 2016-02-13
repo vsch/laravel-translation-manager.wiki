@@ -87,7 +87,7 @@
     $ php artisan vendor:publish --provider="Vsch\TranslationManager\ManagerServiceProvider" --tag=public
     ```
 
-7. By default the web interface of the translation manager is available at `http://yourdomain.com/translations`. You can change this in the configuration file.
+7. By default the web interface of the translation manager is available at `http://yourdomain.com/translations`. You can change this in the configuration file. The configuration file has 'web' and 'auth' middleware enabled on translator web interface routes, 'web' is required 'auth' is optional, you can add any other middleware to the route that you require.
 
 8. <a id="step8"></a>TranslationManager uses the vsch/user-privilege-mapper package that creates a mapping layer between your User model implementation and the need to test user privileges without knowing the implementation. You need to name privileges for the UserPrivilegeMapper via the Laravel macro mechanism. This should be done in the initialization files. A good place is the app/Providers/AppServiceProvider.php file, add the following to boot() function, if your User model has is_admin and is_editor attributes to identify users that have Admin and Editor privileges or just `return true` in both cases if you don't have any way of determining user privileges:
 
