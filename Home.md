@@ -18,7 +18,7 @@ practical functionality.
   being able to write files in production or connect your development 
   system to the production database. 
 
-![Translation Manager Screenshot](wiki/images/ScreenShot_edit_popup.png)
+![Translation Manager Screenshot](wiki/images/ScreenShot_main.png)
                                    
 ## Table of Contents
 
