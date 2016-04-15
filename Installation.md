@@ -117,7 +117,7 @@
    routes, 'web' is required 'auth' is optional, you can add any other middleware to the route
    that you require.
 
-8. <a name="step8"></a>TranslationManager uses the vsch/user-privilege-mapper package that creates
+8. <a id="step8"></a>TranslationManager uses the vsch/user-privilege-mapper package that creates
    a mapping layer between your User model implementation and the need to test user privileges
    without knowing the implementation. You need to name privileges for the `UserPrivilegeMapper`
    via the Laravel macro mechanism. This should be done in the initialization files. A good
