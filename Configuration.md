@@ -12,22 +12,30 @@ edit pop-up allows you to convert the text of the key to a default value (change
 spaces, capitalize first letter of each word) that way you can generate descent placeholder text 
 to continue development and replace it with more meaningful value later. 
 
-By default the configuration will load all translations found in the standard Laravel locations. 
-In the table below {vendor}, {package}, {locale}, {group} are placeholders for their 
-corresponding values referring to vendor name, package name, locale string and translation 
-group. The translation group will consist of optional sub-directory tree and the file name, 
-allowing you to organize your translation files. 
+By default the configuration will load all translations found in the standard Laravel locations.
+Below `{vendor}`, `{package}`, `{locale}`, `{group}` are placeholders for their corresponding
+values referring to vendor name, package name, locale string and translation group. The
+translation group will consist of optional sub-directory tree and the file name, allowing you to
+organize your translation files.
 
-| Location<br>Description                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `/resources/lang/{locale}/{group}.php`                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Standard project translation files                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `/resources/lang/vendor/{package}/{locale}/{group}`                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Package translation override files.                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `/workbench/{vendor}/{package}/resources/lang/{locale}/{group}`                                                                                                                                                                                                                                                                                                                                                                                     |
-| Translation files for packages that you are developing in the current project. Laravel 4.2 style but the directory layout updated to version 5 standard. These will have a group prefix of `wbn:` in the database and web interface to distinguish them from the standard Laravel package namespaces.                                                                                                                                               |
-| `/vendor/{vendor}/{package}/resources/lang/{locale}/{group}`                                                                                                                                                                                                                                                                                                                                                                                        |
-| Translation files for packages that are dependents of your project. By default no translation files are loaded from this section. You will need to edit the configuration file for the 'vendor' section and list the packages you want to include in the 'include' array in the form 'vendor/package'.  These will have a group prefix of `vnd:` in the database and web interface to distinguish them from the standard Laravel package namespaces |
+`/resources/lang/{locale}/{group}.php`
+:   Standard project translation files
+
+`/resources/lang/vendor/{package}/{locale}/{group}`
+:   Package translation override files.
+
+`/workbench/{vendor}/{package}/resources/lang/{locale}/{group}`
+:   Translation files for packages that you are developing in the current project. Laravel 4.2
+    style but the directory layout updated to version 5 standard. These will have a group prefix
+    of `wbn:` in the database and web interface to distinguish them from the standard Laravel
+    package namespaces.
+
+`/vendor/{vendor}/{package}/resources/lang/{locale}/{group}`
+:   Translation files for packages that are dependents of your project. By default no
+    translation files are loaded from this section. You will need to edit the configuration file
+    for the 'vendor' section and list the packages you want to include in the 'include' array in
+    the form 'vendor/package'. These will have a group prefix of `vnd:` in the database and web
+    interface to distinguish them from the standard Laravel package namespaces
 
 The default configuration file also has entries for two packages whose translation files' 
 location and naming convention does not follow Laravel conventions and require more tweaking to 
@@ -40,6 +48,26 @@ If you published the views to your project in [[Installation: step 11|Installati
 you can customize them to your liking. The package view directory also contains a
 `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own
 master layout that the index.blade.php will extend so it can match your site's style.
+
+## Enabling per locale access
+
+By default users that have translation access who are not administrators, ie.
+`UserCan::admin_translations` returns `true`, can modify all locales.
+
+To enable per locale access control for these users you need to set `user_locales_enabled` in
+the configuration file to `true` and configure per user locales in the `ltm_user_locales` table.
+The user locales are indexed by currently logged in user's email.
+
+**NODE** If the user email is not found in the table or if the `locale` list is null or empty
+then the user will have access to **all** locales.
+
+| Column       | Type          | Description                                                   |
+|--------------|---------------|---------------------------------------------------------------|
+| `user_email` | `String(255)` | value returned by `Auth::getUser()->email`                    |
+| `locales`    | `Text`        | comma separated list of locales the user is allowed to modify |
+
+Users who do not have access to a locale will not be allowed to modify its translations. They
+will see these translations as text instead of a link that opens the edit pop-up.
 
 ## Changing the database name
 
