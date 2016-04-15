@@ -32,8 +32,8 @@ through the web interface, or via an Artisan command.
 $ php artisan translations:find
 ```
 
-**Please keep in mind that this functionality has not been updated from the original and may 
-work poorly or not at all. If you are interested in using it please let me know 
+**Please keep in mind that this functionality has not been updated from the original and may
+work poorly or not at all. If you are interested in using it please let me know
 <vladimir.schneider@gmail.com> and I will give it some much needed attention.** 
 
 ### Export command

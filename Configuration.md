@@ -1,9 +1,9 @@
-The config file `config/laravel-translation-manager.php` has comments that provide a description 
-for each option. Note that when `admin_enabled` is set to `false` then translation management is 
-limited to editing existing translations all other operations have to be done through the 
-command line. Ideally, this option needs to be dynamic based on user privileges so that 
-translators cannot delete translations or administer translations but admins can. See 
-[[Installation: step 8|Installation#step8]]. 
+The config file `config/laravel-translation-manager.php` has comments that provide a description
+for each option. Note that when `admin_enabled` is set to `false` then translation management is
+limited to editing existing translations all other operations have to be done through the
+command line. Ideally, this option needs to be dynamic based on user privileges so that
+translators cannot delete translations or administer translations but admins can. See
+[[Installation: step 8|Installation#step8]].
 
 By default the primary locale is `en`. The primary locale determines what language is used for 
 the source text for the translate button in the edit pop-up and can be changed in the web 

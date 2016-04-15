@@ -1,6 +1,6 @@
 
-This package is still in development although it is successfully being used to manage 
-translations. Here is a list of to do's and limitations: 
+This package is still in development although it is successfully being used to manage
+translations. Here is a list of to do's and limitations:
 
 - [ ] Add modifying Laravel views to enable in-place-edit on your pages. 
 

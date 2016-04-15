@@ -69,38 +69,38 @@ files. The group is a link that will display its translations for editing.
 
 ![Edit Pop-up Screenshot](images/ScreenShot_translation_filters.png)
 
-These will let you filter the translation rows so you can quickly locate specific translations. 
-By default all translations are shown. 
+These will let you filter the translation rows so you can quickly locate specific translations.
+By default all translations are shown.
 
-The `key RegEx` text box will filter out any translations whose key does not match the regular 
-expression pattern in the text box. Blank will match all keys. 
+The `key RegEx` text box will filter out any translations whose key does not match the regular
+expression pattern in the text box. Blank will match all keys.
 
 ### Edit Pop-Up
 
 ![Edit Pop-up Screenshot](images/ScreenShot_edit_popup.png)
 
-All changes to translations are done via this pop-up. It has convenience buttons to help with 
-frequent operations. 
+All changes to translations are done via this pop-up. It has convenience buttons to help with
+frequent operations.
 
-1. Save changes. Additionally you can click anywhere on the page to have your changes saved. 
+1. Save changes. Additionally you can click anywhere on the page to have your changes saved.
 
 2. Cancel. No changes are saved.
 
-3. Convert translation key to text. The resulting text will be the text of the translation key 
-   with . - _ changed to spaces and all words capitalized. Useful for generating text from keys 
-   quickly. 
+3. Convert translation key to text. The resulting text will be the text of the translation key
+   with . - _ changed to spaces and all words capitalized. Useful for generating text from keys
+   quickly.
 
-    This button appears when editing the primary locale. For all others it is replaced by image 
+    This button appears when editing the primary locale. For all others it is replaced by image
     13. In this case it replaces the translation text with the translated text of the primary 
     locale. 
 
-    If the primary locale is a `choice()` format text then will attempt to create translated 
-    version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of 
+    If the primary locale is a `choice()` format text then will attempt to create translated
+    version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of
     5. For all other languages just two: singular and plural for count of 2. 
 
-4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will 
-   convert the translation key text to singular|plural. When editing any other locales will 
-   simply duplicate the entered text separated by | for manual editing. 
+4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will
+   convert the translation key text to singular|plural. When editing any other locales will
+   simply duplicate the entered text separated by | for manual editing.
 
 5. Capitalize every word
 
@@ -119,9 +119,9 @@ frequent operations.
 
 12. Text editing area.
 
-13. Translate primary text to locale currently being edited. The button text shows {primary 
-    locale}->{editing locale}. The locale being edited can be any locale displayed on the page, 
-    does not have to be the one selected in the Translate locale selection. See 3. for details. 
+13. Translate primary text to locale currently being edited. The button text shows {primary
+    locale}->{editing locale}. The locale being edited can be any locale displayed on the page,
+    does not have to be the one selected in the Translate locale selection. See 3. for details.
 
 ### Suffixed Key Operations
 
@@ -129,18 +129,18 @@ Click on the panel to expand it.
 
 ![Suffixed Key Operations](images/ScreenShot_suffixed_keyops.png)
 
-Enter keys you want to create/delete from the current group in the left text area, and 
-optionally any suffixes you want to permute with the keys on the left. For example, keys: abc, 
-def, ghi; with suffixes: 1,2,3 will create/delete: abc1, abc2, abc3, def1, def2, def3, ghi1, 
-ghi2, ghi3. 
+Enter keys you want to create/delete from the current group in the left text area, and
+optionally any suffixes you want to permute with the keys on the left. For example, keys: abc,
+def, ghi; with suffixes: 1,2,3 will create/delete: abc1, abc2, abc3, def1, def2, def3, ghi1,
+ghi2, ghi3.
 
-The search button displays the search dialog which will display translation strings and keys 
-that contain the text being searched. You can use the '%' wildcard character in the search text 
-to give you finer control, if you don't provide one the text you enter will be surrounded by 
-'%'. 
+The search button displays the search dialog which will display translation strings and keys
+that contain the text being searched. You can use the '%' wildcard character in the search text
+to give you finer control, if you don't provide one the text you enter will be surrounded by
+'%'.
 
-You can edit the resulting translations directly in the search dialog results table or follow 
-the group link to display the group's translation page. 
+You can edit the resulting translations directly in the search dialog results table or follow
+the group link to display the group's translation page.
 
 ![Search](images/ScreenShot_search.png)
 
@@ -148,16 +148,16 @@ the group link to display the group's translation page.
 
 Click on the panel to expand it.
 
-Here you can copy/delete/move keys with an optional wildcard character *, but only as a suffix 
-or a prefix. The corresponding source and destination strings must have the * use: as suffix, 
-prefix or not used. 
+Here you can copy/delete/move keys with an optional wildcard character \*, but only as a suffix
+or a prefix. The corresponding source and destination strings must have the \* use: as suffix,
+prefix or not used.
 
 The preview button will let you see what the patterns match and what the resulting operation 
 will affect. Copy or Move will delete destination keys that already exist and replace them with 
 the new copied/moved keys. 
 
-You can specify a key with a group, if no group given then the current group will be used. This 
-way you can copy/move keys between groups. 
+You can specify a key with a group, if no group given then the current group will be used. This
+way you can copy/move keys between groups.
 
 Example of preview/delete:
 
