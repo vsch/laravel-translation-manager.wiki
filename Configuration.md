@@ -58,7 +58,7 @@ To enable per locale access control for these users you need to set `user_locale
 the configuration file to `true` and configure per user locales in the `ltm_user_locales` table.
 The user locales are indexed by currently logged in user's email.
 
-**NODE** If the user email is not found in the table or if the `locale` list is null or empty
+**NOTE** If the user email is not found in the table or if the `locale` list is null or empty
 then the user will have access to **all** locales.
 
 | Column       | Type          | Description                                                   |
