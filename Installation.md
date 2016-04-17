@@ -91,10 +91,10 @@
     $ php artisan vendor:publish --provider="Vsch\TranslationManager\ManagerServiceProvider" --tag=migrations
     $ php artisan migrate --database="connection_name"
     ```
-     
-    Where `connection_name` is the name of the connection to use for the migrations. The
-    connection is only needed for the migration. The database name used by the translation
-    manager can be specified in the configuration file. See
+    
+    Where `connection_name` is the name of the connection to use for the migrations. You will
+    also need to configure the translation manager to use this as the default connection for
+    translation related tables. See
     [[Changing the database name|Configuration#changing-the-database-name]]
     
 5. <a id="publish-config"></a>You need to publish the config file for this package. This will
@@ -175,4 +175,4 @@
 
 12. By default any user who has access to the translation manager web interface can modify any
     available locale. Per locale access can be enabled in the configuration file. See
-    [[Enabling per locale access|Configuration#enabling-per-locale-access]]
+    [[Enabling per locale access|Configuration#enabling-per-locale-user-access-control]]

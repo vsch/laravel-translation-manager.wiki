@@ -175,3 +175,27 @@ Here you can translate between the primary locale and the translating locale.
 
 ![Translation Helpers](images/ScreenShot_translation_helpers.png)
 
+### User Admin
+
+In this area you can manage the per locale user access. Per locale access is disabled by
+default. You will need to configure this option before it becomes available in the web UI. See
+[[Enabling per locale user access control|Configuration#enabling-per-locale-user-access-control]]
+
+![Screen Shot User Admin](images/ScreenShot_user_admin.png)
+
+Clicking on the link in the `User Modifiable Locales` column will open a check box list popup.
+**Disabling all locale checkboxes for a user will allow the user to edit any locale.**
+
+The locales displayed in the pop up will be a union of all locales you have checked in your
+working set and all the locales enabled in any user. That way you can limit the list of the
+locales to contain only the relevant locales.
+
+**NOTE** currently the checkbox list is displayed in a single column. I have not figured out how
+to customize the x-edit control to allow more than one checkbox per line. Therefore if you have
+a lot of locales you may reach a condition where only the last 20 or so are visible. Please use
+a smaller working set of locales.
+
+To cancel any modifications hit the <kbd>ESCAPE</kbd> key. To commit changes click outside the
+popup or hit <kbd>ENTER</kbd>.
+
+![Screen Shot User Locales Popup](images/ScreenShot_user_locales_popup.png) 
