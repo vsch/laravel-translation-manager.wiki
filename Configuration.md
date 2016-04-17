@@ -5,12 +5,12 @@ command line. Ideally, this option needs to be dynamic based on user privileges 
 translators cannot delete translations or administer translations but admins can. See
 [[Installation: step 8|Installation#step8]].
 
-By default the primary locale is `en`. The primary locale determines what language is used for 
-the source text for the translate button in the edit pop-up and can be changed in the web 
-interface for the current session. When editing the text for the primary locale a button in the 
-edit pop-up allows you to convert the text of the key to a default value (change . - _ to 
-spaces, capitalize first letter of each word) that way you can generate descent placeholder text 
-to continue development and replace it with more meaningful value later. 
+By default the primary locale is `en`. The primary locale determines what language is used for
+the source text for the translate button in the edit pop-up and can be changed in the web
+interface for the current session. When editing the text for the primary locale a button in the
+edit pop-up allows you to convert the text of the key to a default value (change . - _ to
+spaces, capitalize first letter of each word) that way you can generate descent placeholder text
+to continue development and replace it with more meaningful value later.
 
 By default the configuration will load all translations found in the standard Laravel locations.
 Below `{vendor}`, `{package}`, `{locale}`, `{group}` are placeholders for their corresponding
@@ -49,22 +49,61 @@ you can customize them to your liking. The package view directory also contains 
 `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own
 master layout that the index.blade.php will extend so it can match your site's style.
 
-## Enabling per locale access
+## Enabling per locale user access control
 
 By default users that have translation access who are not administrators, ie.
 `UserCan::admin_translations` returns `true`, can modify all locales.
 
 To enable per locale access control for these users you need to set `user_locales_enabled` in
 the configuration file to `true` and configure per user locales in the `ltm_user_locales` table.
-The user locales are indexed by currently logged in user's email.
+The user locales are indexed by currently logged in user's id.
 
-**NOTE** If the user email is not found in the table or if the `locale` list is null or empty
+You will also need to define a user list provider in the config file. It is a `Closure` that
+returns an array of objects with `id`, `email` and `name` fields that will be displayed in the
+web UI.
+
+The default definition assumes that the `Auth::user()` returns an eloquent model for the user
+and uses the currently logged in user instance to get an array of all users. 
+
+You will to modify this definition to only return a list of users that have access to the
+translation manager web UI. Please keep in mind that by a user can modify any locale if there is
+no entry for this user in the `ltm_user_locales` table or if the entry is null or empty. By this
+measure the table contains entries for users wih limited access.
+
+```php
+    /**
+     * Closure used to retrieve a list of users for per user locale management
+     * Only used if user_locales_enabled is true
+     *
+     * Default definition will retrieve all records using the object returned by
+     * Auth::user(). It is assumed that it is a Model.
+     *
+     * Only id, email and optional name are used.
+     *
+     * This should be modified to return only users who have access to the
+     * translation manager web UI.
+     *
+     * @type Closure    returning an array of Objects with id, email and optional name
+     *
+     * @param $user  Illuminate\Database\Eloquent\Model
+     * @param $connection  string
+     */
+    'user_list_provider' => function ($user, $connection_name) {
+        /* @var $connection_name string */
+        /* @var $user  Illuminate\Database\Eloquent\Model */
+        /* @var $query  Illuminate\Database\Eloquent\Builder */
+        $query = $user->on($connection_name);
+        return $query->orderby('id')->get(['id', 'email']);
+    },
+```
+
+**NOTE** If the user id is not found in the table or if the `locales` list is null or empty
 then the user will have access to **all** locales.
 
-| Column       | Type          | Description                                                   |
-|--------------|---------------|---------------------------------------------------------------|
-| `user_email` | `String(255)` | value returned by `Auth::getUser()->email`                    |
-| `locales`    | `Text`        | comma separated list of locales the user is allowed to modify |
+| Column    | Type               | Description                                                                                                         |
+|-----------|--------------------|---------------------------------------------------------------------------------------------------------------------|
+| `user_id` | `unsigned integer` | value returned by `Auth::id()`                                                                                      |
+| `locales` | `text`             | comma separated list of locales the user is allowed to modify. `null` or an empty string means can modify any locale. |
 
 Users who do not have access to a locale will not be allowed to modify its translations. They
 will see these translations as text instead of a link that opens the edit pop-up.
@@ -72,19 +111,26 @@ will see these translations as text instead of a link that opens the edit pop-up
 ## Changing the database name
 
 If you have your translation table(s) in a database other than the default used by the default
-connection you will need to add the name to the configuration file:
+connection you will need to define another database connection that has this database as the
+default and define a default connection to use the for translation manager database access. By
+default this is will be the default database connection defined in your Laravel database config
+file. 
+
+Laravel 5 does not handle changing the connection's database consistently. Previous attempts to
+allow overriding the database name via the config file produced inconsistent results.
 
 ```php
     /**
-     * used to provide an alternate database for the translation related tables 
+     * used to provide an alternate default connection name for translation
+     * tables
      *
-     * @type string     Database name alternate to the default
+     * @type string     connection name to use for the default connection
      *
-     * if blank or not defined then default connection's database name will be used.
+     * if blank, null or not defined then default connection will be used.
      *
      */
 
-    'database_name' => '',
+    'default_connection' => 'mysql_laravel5',
 ```
 
 ## Setting up alternate database connections
@@ -98,9 +144,10 @@ use to access the production server's translations from my local development env
      * @type array      list of alternate database connections and their properties indexed by app()->environment() value,
      *                  default connection settings are taken from config, so only add alternate connections
      *
-     *                  NOTE: If database_name is missing then the globally defined database_name will be used for that connection.
-     *                  If database_name is blank then connection's database name will be used. Otherwise the given
-     *                  database name will be used for all translation tables
+     *                  If user_list_connection is missing, null or empty then the connection will also be used
+     *                  to obtain the user list for user locale management
+     *
+     *                  If user_list_provider is missing then the globally defined user_list_provider will be used for that connection.
      *
      *                  description is used to display the connection name, default connection is displayed as 'default' in
      *                  the web interface.
@@ -117,7 +164,14 @@ use to access the production server's translations from my local development env
             'mysql_prd' => array(
                 'description' => 'production',
                 'indatabase_publish' => 2,
-                'database_name' => '',
+                //'user_list_connection' => '',
+                //'user_list_provider' => function ($user, $connection_name) {
+                //      /* @var $connection_name string */
+                //      /* @var $user  Illuminate\Database\Eloquent\Model */
+                //      /* @var $query  Illuminate\Database\Eloquent\Builder */
+                //      $query = $user->on($connection_name);
+                //      return $query->orderby('id')->get(['id', 'email']);
+                //  },
             ),
         ),
     ),
@@ -144,11 +198,16 @@ which list the options to use for that connection.
       publishing to files while leaving all flags in the database as they would be after
       publishing only to cache.
 
-`database_name`
-:   the setting for `database_name` to use for this connection. If this option is missing then
-    the global configuration `database_name` will be used. An empty string will cause this
-    connection's default database to be used. Otherwise, it is the name of the database where
-    the translation tables are to be found.
+`user_list_provider`
+:   definition of a closure to use for managing per locale user access on this connection. If
+    this entry is missing then the globally defined `user_list_provider` will be used for that
+    connection. Only used if `user_locales_enabled` is true.
+
+`user_list_connection`
+:   the connection name to use for this connection when retrieving the user list for user access
+    admin. If this entry is missing, null or an empty string then the connection name used for
+    translation manager tables will be used for user list retrieval. Only used if
+    `user_locales_enabled` is true. 
 
 * After updating the remote translations you need to go into translations page on the remote 
   server and do a `publish all` so that either the files or the cache is updated with new 
