@@ -51,24 +51,34 @@ master layout that the index.blade.php will extend so it can match your site's s
 
 ## Enabling per locale user access control
 
-By default users that have translation access who are not administrators, ie.
-`UserCan::admin_translations` returns `true`, can modify all locales.
+Admin users, `Auth::user()->can('ltm-admin-translations')` returns `true`, can modify, delete,
+create translation in all locales.
+
+By default, users who are not administrators, ie. `Auth::user()->can('ltm-admin-translations')`
+returns `false`, can modify translations for all locales.
 
 To enable per locale access control for these users you need to set `user_locales_enabled` in
 the configuration file to `true` and configure per user locales in the `ltm_user_locales` table.
 The user locales are indexed by currently logged in user's id.
 
-You will also need to define a user list provider in the config file. It is a `Closure` that
-returns an array of objects with `id`, `email` and `name` fields that will be displayed in the
-web UI.
+You will also need to provide a LtmPolicy that defines the following abilities:
 
-The default definition assumes that the `Auth::user()` returns an eloquent model for the user
-and uses the currently logged in user instance to get an array of all users. 
+- `ltm-admin-translations` true/false if user can administer translations
 
-You will to modify this definition to only return a list of users that have access to the
-translation manager web UI. Please keep in mind that by a user can modify any locale if there is
-no entry for this user in the `ltm_user_locales` table or if the entry is null or empty. By this
-measure the table contains entries for users wih limited access.
+- `ltm-bypass-lottery` true/false if user bypasses the missing key lottery and all missing keys
+  are displayed for the user. 
+
+- `ltm-editors` array of objects with `id`, `email` and optional `name` fields used for managing
+  per locale access. `connection` parameter is the current connection name that can used to
+  modify how the list is generated for different connections.
+
+    This should only return a list of users that have access to the translation manager web UI.
+    Please keep in mind that by default a user can modify any locale if there is no entry for
+    this user in the `ltm_user_locales` table or if the entry is null or empty. By this measure
+    the table contains entries for users wih limited access. Any user that has access to
+    translation manager web UI and no entry in the `ltm_user_locales` table will be able to edit
+    translations in any locale. If you don't want a user to access any locales then they should
+    not have access to the LTM web UI through the Laravel middleware authorization mechanism.
 
 ```php
     /**
