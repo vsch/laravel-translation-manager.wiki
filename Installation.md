@@ -53,7 +53,7 @@
     }
     ```
 
-2. <a id="step2"></a>After updating composer, add the ServiceProviders to the providers array in config/app.php
+2. After updating composer, add the ServiceProviders to the providers array in config/app.php
    and comment out the original TranslationServiceProvider:
 
     ```php
@@ -68,16 +68,20 @@
     in order for the web interface to work properly. It is backward compatible with the existing
     Translator since it is a subclass of it and only overrides implementation for new features.
 
+    ##### Removing dependency on UserPrivilegeMapper from service providers array
+    
     **If you are upgrading from version 2.0.x of LTM** you need to remove the dependency to
-    UserPrivilegeMapper from your application service providers, shown commented out above. 
+    UserPrivilegeMapper from your application service providers, shown commented out above.
 
-3. <a id="step3"></a>add the Facade to the aliases array in config/app.php:
+3. add the Facade to the aliases array in config/app.php:
 
     ```php
     'Form'      => Collective\Html\FormFacade::class,
     'Html'      => Collective\Html\HtmlFacade::class,
     //'UserCan'   => Vsch\UserPrivilegeMapper\Facade\Privilege::class,
     ```
+    
+    ##### Removing dependency on UserPrivilegeMapper from facade alias array
     
     **If you are upgrading from version 2.0.x of LTM** you need to remove the dependency to
     UserPrivilegeMapper from your application facade alias array, shown commented out above. 
@@ -103,8 +107,10 @@
     translation related tables. See
     [[Changing the database name|Configuration#changing-the-database-name]]
     
-5. <a id="publish-config"></a>You need to publish the config file for this package. This will
-   add the file `config/laravel-translation-manager.php`
+5. 
+##### Publishing the configuration
+You need to publish the config file for this package. This will add the file
+  `config/laravel-translation-manager.php`
 
     ```bash
     $ php artisan vendor:publish --provider="Vsch\TranslationManager\ManagerServiceProvider" --tag=config
@@ -123,9 +129,12 @@
    routes, 'web' is required 'auth' is optional, you can add any other middleware to the route
    that you require.
 
-8. <a id="step8"></a>TranslationManager uses Laravel 5.2 abilities for providing authorization
-   for various translation functions. These abilities can be defined in the app's
-   `AuthServiceProvider::boot` function, see example below. 
+8. 
+##### Setting up user authorization
+
+    TranslationManager uses Laravel 5.2 abilities for providing authorization for various
+    translation functions. These abilities can be defined in the app's
+    `AuthServiceProvider::boot` function, see example below.
 
     You need to define the following abilities:
     
@@ -198,7 +207,9 @@
    key in the `config/laravel-translation-manager.php` file, it is free to get and use. See:
    <https://tech.yandex.com/translate/>
 
-10. <a id="step10"></a>If you want to override the Translation Manager web interface
+10. 
+##### Overriding the Web Interface Translations
+If you want to override the Translation Manager web interface
     translations or add another locale you will need to publish the language files to your
     project by executing:
 
@@ -209,7 +220,9 @@
     This will copy the translations to your project and allow you to view/edit them in the
     translation manager web interface.
 
-11. <a id="step11"></a>If you want to customize views for the Translation Manager web interface
+11. 
+##### Customizing Views
+If you want to customize views for the Translation Manager web interface
     you will need to publish the views to your project by executing:
 
     ```bash

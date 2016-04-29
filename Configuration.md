@@ -3,7 +3,7 @@ for each option. Note that when `admin_enabled` is set to `false` then translati
 limited to editing existing translations all other operations have to be done through the
 command line. Ideally, this option needs to be dynamic based on user privileges so that
 translators cannot delete translations or administer translations but admins can. See
-[[Installation: step 8|Installation#step8]].
+[[Installation: step 8|Installation#setting-up-user-authorization]].
 
 By default the primary locale is `en`. The primary locale determines what language is used for
 the source text for the translate button in the edit pop-up and can be changed in the web
@@ -44,7 +44,7 @@ the `wbn:` or `vnd:` prefixed namespaces.
 
 ## Modifying the default Views
 
-If you published the views to your project in [[Installation: step 11|Installation#step11]] then
+If you published the views to your project in [[Installation: step 11|Installation#customizing-views]] then
 you can customize them to your liking. The package view directory also contains a
 `layouts/master.blade.php` file for a default layout. The intent is for you to provide your own
 master layout that the index.blade.php will extend so it can match your site's style.

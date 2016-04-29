@@ -20,7 +20,7 @@ configure it to do in-database publishing using the cache by seting the config f
 1. The web interface lets you select alternate database connection. To setup alternate 
    connections see: [[Configuration]]. This element will only be displayed if at least one 
    alternate connection is defined and the current user has the `admin_translations` ability. 
-   See: [[Installation: step 8|Installation#step8]] 
+   See: [[Installation: step 8|Installation#setting-up-user-authorization]] 
 2. The web interface lets you select the locales used in the interface. 
     1. interface: locale used to display the translator web interface.
     2. translate: locale that you are currently translating, so it is moved to the second column 
@@ -53,7 +53,7 @@ configure it to do in-database publishing using the cache by seting the config f
 The "Edit In Place" button will allow you to edit all Translation Manager web interface 
 translation strings right in the page. If you want to try this mode you will need to publish the 
 Translation Manager language files to your project so you can view and edit them in the web 
-interface, as described in [[Installation: step 10|Installation#step10]]. 
+interface, as described in [[Installation: step 10|Installation#overriding-the-web-interface-translations]]. 
 
 You can also add this ability to your web pages but it will take a few modifications to the 
 views. The instructions on how to do this are not yet complete but you can also see how the 
