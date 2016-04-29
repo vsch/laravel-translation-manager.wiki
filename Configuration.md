@@ -68,43 +68,53 @@ You will also need to provide a LtmPolicy that defines the following abilities:
 - `ltm-bypass-lottery` true/false if user bypasses the missing key lottery and all missing keys
   are displayed for the user. 
 
-- `ltm-editors` array of objects with `id`, `email` and optional `name` fields used for managing
-  per locale access. `connection` parameter is the current connection name that can used to
-  modify how the list is generated for different connections.
+- `ltm-list-editors` true/false if user can manage per locale user list
 
-    This should only return a list of users that have access to the translation manager web UI.
-    Please keep in mind that by default a user can modify any locale if there is no entry for
-    this user in the `ltm_user_locales` table or if the entry is null or empty. By this measure
-    the table contains entries for users wih limited access. Any user that has access to
-    translation manager web UI and no entry in the `ltm_user_locales` table will be able to edit
-    translations in any locale. If you don't want a user to access any locales then they should
-    not have access to the LTM web UI through the Laravel middleware authorization mechanism.
+    the ability function takes 3 parameters: 
+    
+    1. `$user` - the currently logged in user
+    
+    2. `$connection_name` - current connection name, '' or null means default
+    
+    3. `&$user_list` - reference in which to return the list of users that can be managed by the
+       currently logged in user.
+
+        This should only return a list of users that have access to the translation manager web
+        UI. Please keep in mind that by default a user can modify any locale if there is no
+        entry for this user in the `ltm_user_locales` table or if the entry is null or empty. By
+        this measure the table contains entries for users wih limited access. Any user that has
+        access to translation manager web UI and no entry in the `ltm_user_locales` table will
+        be able to edit translations in any locale. If you don't want a user to access any
+        locales then they should not have access to the LTM web UI through the Laravel
+        middleware authorization mechanism.
+
+These abilities should be defined in the app's `AuthServiceProvider::boot` function. Here is an
+example: 
 
 ```php
-    /**
-     * Closure used to retrieve a list of users for per user locale management
-     * Only used if user_locales_enabled is true
-     *
-     * Default definition will retrieve all records using the object returned by
-     * Auth::user(). It is assumed that it is a Model.
-     *
-     * Only id, email and optional name are used.
-     *
-     * This should be modified to return only users who have access to the
-     * translation manager web UI.
-     *
-     * @type Closure    returning an array of Objects with id, email and optional name
-     *
-     * @param $user  Illuminate\Database\Eloquent\Model
-     * @param $connection  string
-     */
-    'user_list_provider' => function ($user, $connection_name) {
-        /* @var $connection_name string */
-        /* @var $user  Illuminate\Database\Eloquent\Model */
-        /* @var $query  Illuminate\Database\Eloquent\Builder */
-        $query = $user->on($connection_name);
-        return $query->orderby('id')->get(['id', 'email']);
-    },
+        $gate->define('ltm-admin-translations', function ($user) {
+            /* @var $user User */
+            return $user && $user->is_admin;
+        });
+
+        $gate->define('ltm-bypass-lottery', function ($user) {
+            /* @var $user User */
+            return $user && ($user->is_admin || $user->is_editor);
+        });
+
+        $gate->define('ltm-list-editors', function ($user, $connection_name, &$user_list) {
+            /* @var $connection_name string */
+            /* @var $user \App\User */
+            /* @var $query  \Illuminate\Database\Query\Builder */
+            $query = $user->on($connection_name)->getQuery();
+
+            // modify the query to return only users that can edit translations and can be managed by $user
+            // if you have a an editor scope defined on your user model you can use it to filter only translation editors
+            //$user_list = $user->scopeEditors($query)->where('id','<>', 1)->orderby('id')->get(['id', 'email', 'name']);
+            $user_list = $query->orderby('id')->get(['id', 'email']);
+
+            return true;
+        });
 ```
 
 **NOTE** If the user id is not found in the table or if the `locales` list is null or empty
@@ -157,8 +167,6 @@ use to access the production server's translations from my local development env
      *                  If user_list_connection is missing, null or empty then the connection will also be used
      *                  to obtain the user list for user locale management
      *
-     *                  If user_list_provider is missing then the globally defined user_list_provider will be used for that connection.
-     *
      *                  description is used to display the connection name, default connection is displayed as 'default' in
      *                  the web interface.
      *
@@ -175,13 +183,6 @@ use to access the production server's translations from my local development env
                 'description' => 'production',
                 'indatabase_publish' => 2,
                 //'user_list_connection' => '',
-                //'user_list_provider' => function ($user, $connection_name) {
-                //      /* @var $connection_name string */
-                //      /* @var $user  Illuminate\Database\Eloquent\Model */
-                //      /* @var $query  Illuminate\Database\Eloquent\Builder */
-                //      $query = $user->on($connection_name);
-                //      return $query->orderby('id')->get(['id', 'email']);
-                //  },
             ),
         ),
     ),
@@ -207,11 +208,6 @@ which list the options to use for that connection.
     - 2: use cache for publishing modifications but also write out the files. Useful for
       publishing to files while leaving all flags in the database as they would be after
       publishing only to cache.
-
-`user_list_provider`
-:   definition of a closure to use for managing per locale user access on this connection. If
-    this entry is missing then the globally defined `user_list_provider` will be used for that
-    connection. Only used if `user_locales_enabled` is true.
 
 `user_list_connection`
 :   the connection name to use for this connection when retrieving the user list for user access
