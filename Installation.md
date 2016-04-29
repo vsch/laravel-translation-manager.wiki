@@ -203,6 +203,10 @@ You need to publish the config file for this package. This will add the file
     translation keys so that any missing translations will be visible to them instead of relying
     on the session winning the missing key lottery before logging missing keys.
     
+    **If you are upgrading from version 2.0.x of LTM** you need to remove the
+    UserPrivilegeMapper definitions added in your application, probably in
+    `app/Providers/AppServiceProvider.php`
+    
 9. Yandex assisted translations requires setting the `yandex_translator_key` to your Yandex API
    key in the `config/laravel-translation-manager.php` file, it is free to get and use. See:
    <https://tech.yandex.com/translate/>
