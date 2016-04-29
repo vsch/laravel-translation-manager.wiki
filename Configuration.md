@@ -93,12 +93,12 @@ example:
 
 ```php
         $gate->define('ltm-admin-translations', function ($user) {
-            /* @var $user User */
+            /* @var $user \App\User */
             return $user && $user->is_admin;
         });
 
         $gate->define('ltm-bypass-lottery', function ($user) {
-            /* @var $user User */
+            /* @var $user \App\User */
             return $user && ($user->is_admin || $user->is_editor);
         });
 
@@ -113,7 +113,8 @@ example:
             //$user_list = $user->scopeEditors($query)->where('id','<>', 1)->orderby('id')->get(['id', 'email', 'name']);
             $user_list = $query->orderby('id')->get(['id', 'email']);
 
-            return true;
+            // if the returned list is empty then no per locale admin will be shown for the current user.
+            return $user_list;
         });
 ```
 
