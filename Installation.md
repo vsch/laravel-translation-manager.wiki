@@ -4,7 +4,7 @@
 
     ```json
     "require": {
-        "vsch/laravel-translation-manager": "~2.0"
+        "vsch/laravel-translation-manager": "~2.1"
     }
     ```
 
@@ -53,14 +53,14 @@
     }
     ```
 
-2. After updating composer, add the ServiceProviders to the providers array in config/app.php
+2. <a id="step2"></a>After updating composer, add the ServiceProviders to the providers array in config/app.php
    and comment out the original TranslationServiceProvider:
 
     ```php
         //Illuminate\Translation\TranslationServiceProvider::class,
-        Vsch\UserPrivilegeMapper\UserPrivilegeMapperServiceProvider::class,
         Vsch\TranslationManager\ManagerServiceProvider::class,
         Vsch\TranslationManager\TranslationServiceProvider::class,
+        //Vsch\UserPrivilegeMapper\UserPrivilegeMapperServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
     ```
 
@@ -68,13 +68,19 @@
     in order for the web interface to work properly. It is backward compatible with the existing
     Translator since it is a subclass of it and only overrides implementation for new features.
 
-3. add the Facade to the aliases array in config/app.php:
+    **If you are upgrading from version 2.0.x of LTM** you need to remove the dependency to
+    UserPrivilegeMapper from your application service providers, shown commented out above. 
+
+3. <a id="step3"></a>add the Facade to the aliases array in config/app.php:
 
     ```php
     'Form'      => Collective\Html\FormFacade::class,
     'Html'      => Collective\Html\HtmlFacade::class,
-    'UserCan'   => Vsch\UserPrivilegeMapper\Facade\Privilege::class,
+    //'UserCan'   => Vsch\UserPrivilegeMapper\Facade\Privilege::class,
     ```
+    
+    **If you are upgrading from version 2.0.x of LTM** you need to remove the dependency to
+    UserPrivilegeMapper from your application facade alias array, shown commented out above. 
 
 4. You need to publish then run the migrations for this package:
 
@@ -117,36 +123,77 @@
    routes, 'web' is required 'auth' is optional, you can add any other middleware to the route
    that you require.
 
-8. <a id="step8"></a>TranslationManager uses the vsch/user-privilege-mapper package that creates
-   a mapping layer between your User model implementation and the need to test user privileges
-   without knowing the implementation. You need to name privileges for the `UserPrivilegeMapper`
-   via the Laravel macro mechanism. This should be done in the initialization files. A good
-   place is the app/Providers/AppServiceProvider.php file, add the following to boot() function,
-   if your User model has is_admin and is_editor attributes to identify users that have Admin
-   and Editor privileges or just `return true` in both cases if you don't have any way of
-   determining user privileges:
+8. <a id="step8"></a>TranslationManager uses Laravel 5.2 abilities for providing authorization
+   for various translation functions. These abilities can be defined in the app's
+   `AuthServiceProvider::boot` function, see example below. 
 
+    You need to define the following abilities:
+    
+    - `ltm-admin-translations` true/false if user can administer translations only used if
+      `admin_translations` option is set to true in LTM config.
+    
+    - `ltm-bypass-lottery` true/false if user bypasses the missing key lottery and all missing keys
+      are displayed for the user. 
+    
+    - `ltm-list-editors` true/false, if user can manage per locale user list. This one is
+      optional and only used if you have `user_locales_enabled` set to `true` in the config
+      file. See:
+      [Enabling per locale user access control](Configuration#enabling-per-locale-user-access-control)
+    
+        this ability function takes 3 arguments: 
+        
+        1. `$user` - the currently logged in user
+        
+        2. `$connection_name` - current connection name, '' or null means default
+        
+        3. `&$user_list` - reference in which to return the list of users that can be managed by the
+           currently logged in user.
+    
+            This should only return a list of users that have access to the translation manager web
+            UI. Please keep in mind that by default a user can modify any locale if there is no
+            entry for this user in the `ltm_user_locales` table or if the entry is null or empty. By
+            this measure the table contains entries for users wih limited access. Any user that has
+            access to translation manager web UI and no entry in the `ltm_user_locales` table will
+            be able to edit translations in any locale. If you don't want a user to access any
+            locales then they should not have access to the LTM web UI through the Laravel
+            middleware authorization mechanism.
+            
+    Here is an example implementing these abilities in the app's `AuthServiceProvider::boot`
+    function:
+    
     ```php
-    <?php
-    \UserCan::macro("admin_translations", function ()
-    {
-        return ($user = Auth::user()) && $user->is_admin;
+    $gate->define('ltm-admin-translations', function ($user) {
+        /* @var $user \App\User */
+        return $user && $user->is_admin;
     });
-
-    // return false to use the translator missing key lottery, true to always check missing keys for the user
-    \UserCan::macro("bypass_translations_lottery", function ()
-    {
-        return ($user = Auth::user()) && ($user->is_admin || $user->is_editor);
+    
+    $gate->define('ltm-bypass-lottery', function ($user) {
+        /* @var $user \App\User */
+        return $user && ($user->is_admin || $user->is_editor);
     });
-    ?>
+    
+    $gate->define('ltm-list-editors', function ($user, $connection_name, &$user_list) {
+        /* @var $user \App\User */
+        /* @var $connection_name string */
+        /* @var $query  \Illuminate\Database\Query\Builder */
+        $query = $user->on($connection_name)->getQuery();
+    
+        // modify the query to return only users that can edit translations and can be managed by $user
+        // if you have a an editor scope defined on your user model you can use it to filter only translation editors
+        //$user_list = $user->scopeEditors($query)->orderby('id')->get(['id', 'email', 'name']);
+        $user_list = $query->orderby('id')->get(['id', 'email']);
+    
+        // if the returned list is empty then no per locale admin will be shown for the current user.
+        return $user_list;
+    });
     ```
 
     In this example the User model implements two attributes: is_admin and is_editor. The admin
     user is allowed to manage translations: import, delete, export, etc., the editor user can
     only edit existing translations. However, both of these users will always log missing
     translation keys so that any missing translations will be visible to them instead of relying
-    on the missing key lottery settings.
-
+    on the session winning the missing key lottery before logging missing keys.
+    
 9. Yandex assisted translations requires setting the `yandex_translator_key` to your Yandex API
    key in the `config/laravel-translation-manager.php` file, it is free to get and use. See:
    <https://tech.yandex.com/translate/>

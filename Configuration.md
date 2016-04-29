@@ -61,16 +61,16 @@ To enable per locale access control for these users you need to set `user_locale
 the configuration file to `true` and configure per user locales in the `ltm_user_locales` table.
 The user locales are indexed by currently logged in user's id.
 
-You will also need to provide a LtmPolicy that defines the following abilities:
+You will need to provide the `ltm-list-editors` ability, in addition to the other `ltm-`
+prefixed abilities:
 
 - `ltm-admin-translations` true/false if user can administer translations
 
 - `ltm-bypass-lottery` true/false if user bypasses the missing key lottery and all missing keys
   are displayed for the user. 
 
-- `ltm-list-editors` true/false if user can manage per locale user list
-
-    the ability function takes 3 parameters: 
+- **`ltm-list-editors`** true/false if user can manage per locale user list. This the ability
+  function takes 3 parameters:
     
     1. `$user` - the currently logged in user
     
@@ -92,30 +92,30 @@ These abilities should be defined in the app's `AuthServiceProvider::boot` funct
 example: 
 
 ```php
-        $gate->define('ltm-admin-translations', function ($user) {
-            /* @var $user \App\User */
-            return $user && $user->is_admin;
-        });
+$gate->define('ltm-admin-translations', function ($user) {
+    /* @var $user \App\User */
+    return $user && $user->is_admin;
+});
 
-        $gate->define('ltm-bypass-lottery', function ($user) {
-            /* @var $user \App\User */
-            return $user && ($user->is_admin || $user->is_editor);
-        });
+$gate->define('ltm-bypass-lottery', function ($user) {
+    /* @var $user \App\User */
+    return $user && ($user->is_admin || $user->is_editor);
+});
 
-        $gate->define('ltm-list-editors', function ($user, $connection_name, &$user_list) {
-            /* @var $connection_name string */
-            /* @var $user \App\User */
-            /* @var $query  \Illuminate\Database\Query\Builder */
-            $query = $user->on($connection_name)->getQuery();
+$gate->define('ltm-list-editors', function ($user, $connection_name, &$user_list) {
+    /* @var $connection_name string */
+    /* @var $user \App\User */
+    /* @var $query  \Illuminate\Database\Query\Builder */
+    $query = $user->on($connection_name)->getQuery();
 
-            // modify the query to return only users that can edit translations and can be managed by $user
-            // if you have a an editor scope defined on your user model you can use it to filter only translation editors
-            //$user_list = $user->scopeEditors($query)->where('id','<>', 1)->orderby('id')->get(['id', 'email', 'name']);
-            $user_list = $query->orderby('id')->get(['id', 'email']);
+    // modify the query to return only users that can edit translations and can be managed by $user
+    // if you have a an editor scope defined on your user model you can use it to filter only translation editors
+    //$user_list = $user->scopeEditors($query)->orderby('id')->get(['id', 'email', 'name']);
+    $user_list = $query->orderby('id')->get(['id', 'email']);
 
-            // if the returned list is empty then no per locale admin will be shown for the current user.
-            return $user_list;
-        });
+    // if the returned list is empty then no per locale admin will be shown for the current user.
+    return $user_list;
+});
 ```
 
 **NOTE** If the user id is not found in the table or if the `locales` list is null or empty
