@@ -246,10 +246,11 @@ This option is for now experimental. ie. Evolving. There are a few limitations:
   converted.
 
 * A new button will appear in the edit pop-up for markdown keys:
-  ![Screen Shot edit clean markdown](images/ScreenShot_edit_clean_markdown.png) This button
-  removes unnecessary line breaks in the translation text or a selected part of it. Uses very
-  rudimentary string manipulation and not proper markdown parsing. No checking is done for code
-  fences, tables or verbatim blocks.
+  ![Screen Shot edit clean markdown](images/ScreenShot_edit_clean_markdown.png) 
+
+    This button removes unnecessary line breaks in the translation text or a selected part of
+    it. Uses very rudimentary string manipulation and not proper markdown parsing. No checking
+    is done for code fences, tables or verbatim blocks.
 
 * Set this to a reasonable suffix that will not conflict with normal keys in your application ,
   with laravel translation key convention and LTM package operation. Some options that work are:
