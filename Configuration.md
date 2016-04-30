@@ -223,3 +223,49 @@ which list the options to use for that connection.
 * After deploying a new version of the application, with updated translation files on the 
   servers, you should do an `Import` with `Only add new translations`. This will import any new 
   translations and reset the cache. 
+
+## Markdown to HTML conversion
+
+By default the `markdown_key_suffix` option is disabled. Enabling it would require that you also
+install a package that does the HTML conversion. The code currently assumes that this conversion
+is done via the `Markdown` facade using the `\Markdown::convertToHtml($markdown)` call.
+[GrahamCampbell/Laravel-Markdown] serves this purpose well. You will need to install this
+package or implement the facade to use another markdown to HTML converter, if you want to enable
+this option.
+
+This option is for now experimental. ie. Evolving. There are a few limitations:
+
+* With this option set to a suffix string, all keys that end in this suffix, will have their
+  text converted to HTML. The resulting HTML text will be saved in a key, with the suffix
+  removed. For example, with the suffix set to `'-md'`, a translation for the key
+  `license.email-body-md` will be converted to HTML and the resulting text saved for the
+  `license.email-body`.
+
+* This conversion is **ONLY** done when the translation for the markdown key is modified via the
+  web UI. Keys already in the translation files or in the database are assumed to be properly
+  converted.
+
+* A new button will appear in the edit pop-up for markdown keys:
+  ![Screen Shot edit clean markdown](images/ScreenShot_edit_clean_markdown.png) This button
+  removes unnecessary line breaks in the translation text or a selected part of it. Uses very
+  rudimentary string manipulation and not proper markdown parsing. No checking is done for code
+  fences, tables or verbatim blocks.
+
+* Set this to a reasonable suffix that will not conflict with normal keys in your application ,
+  with laravel translation key convention and LTM package operation. Some options that work are:
+  `'-md'`, `'--md'`, `'-md-'`
+
+* **Do not use:**
+    * `'.md'` or anything with a period. It denotes a nested array key for
+      translations.
+    * multi-byte characters in the suffix. non-multi-byte string operations are used in
+      manipulating the key.
+    * keys that will cause issues in jQuery because keys are used to create jQueries with keys
+      assumed to be valid element id's
+    * colons `:` since these are used to delimit package translation groups
+    * any suffix with `+`, `@` these fail in the JavaScript code used in the web UI.
+    
+    You get the picture. Try a suffix out and if it works for you great. If not try another one
+    or if you are up to it, fix the code to handle the failing suffix and post a PR.
+
+[GrahamCampbell/Laravel-Markdown]: https://github.com/GrahamCampbell/Laravel-Markdown
