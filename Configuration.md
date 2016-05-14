@@ -94,11 +94,15 @@ example:
 ```php
 $gate->define('ltm-admin-translations', function ($user) {
     /* @var $user \App\User */
+    // modify the code below to return true for users that can administer translations
     return $user && $user->is_admin;
 });
 
 $gate->define('ltm-bypass-lottery', function ($user) {
     /* @var $user \App\User */
+    // modify the code below to return true for users that can administer translations or edit
+    // translation so that missing keys will be logged for all sessions of these users instead
+    // of one out of N sessions as given by random lottery result 
     return $user && ($user->is_admin || $user->is_editor);
 });
 
