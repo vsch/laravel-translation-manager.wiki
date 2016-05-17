@@ -291,9 +291,61 @@ To allow this mode on your pages will require some support code in your views:
     ```
     
     This can be done by adding a get handler to your HomeController and corresponding entry in
-    routes.php 
+    routes.php and a link to the route you defined for this purpose. For example:
     
-2. All links that contain translations and need to support the in place edit need to be changed
+    In routes.php add:
+    
+    ```php
+    Route::get('/edit_in_place', 'HomeController@getEditInPlace');
+    ```
+    
+    In HomeController.php add:
+    
+    ```php
+    public
+    function getEditInPlace()
+    {
+        if (\Auth::check() && (\Auth::user()->is_admin || \Auth::user()->is_editor)) {
+            \Lang::inPlaceEditing(!\Lang::inPlaceEditing());
+            if (\App::runningUnitTests()) return \Redirect::to('/');
+        }
+        return !is_null(\Request::header('referer')) ? \Redirect::back() : \Redirect::to('/');
+    }
+    ```
+    
+    You will want to modify the check validating that the currently logged in user has
+    translation admin or edit rights to suit your user model.
+    
+    Then somewhere on the page, probably in the site's menu, you will need to add a link that
+    will toggle this mode:
+    
+    ```php
+    <a href="/in_place_edit"><?= noEditTrans('laravel-translation-manager::messages.in-place-edit') ?></a>    
+    ```
+    
+2. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
+   turned on:
+
+    In the page head:
+   
+    ```html
+    @if(Lang::inPlaceEditing())
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.1/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link href="/vendor/laravel-translation-manager/css/translations.css" rel="stylesheet">
+    @endif
+    ```
+    
+    And at the bottom of the body with the rest of the scripts: 
+    
+    ```html
+    @if(Lang::inPlaceEditing())
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.1/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script src="/vendor/laravel-translation-manager/js/inflection.js"></script>
+        <script src="/vendor/laravel-translation-manager/js/translations.js"></script>
+    @endif
+    ```
+    
+3. All links that contain translations and need to support the in place edit need to be changed
    since the in-place-edit mode changes the translation string to a link that opens the edit
    pop-up. A link cannot contain another link so the following changes need to be made:
 
@@ -353,7 +405,6 @@ To allow this mode on your pages will require some support code in your views:
         }
         return '';
     }
-    
     ```
     
 3.  Pop-up or drop-down menus can also have editable links but editing them will require two
