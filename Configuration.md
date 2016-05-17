@@ -275,3 +275,92 @@ This option is for now experimental. ie. Evolving. There are a few limitations:
     or if you are up to it, fix the code to handle the failing suffix and post a PR.
 
 [GrahamCampbell/Laravel-Markdown]: https://github.com/GrahamCampbell/Laravel-Markdown
+
+## Enabling Edit In-Place on Site Pages
+
+Edit in place mode allows editing of translations right in the page where they are located.
+Sometimes it is more convenient to fix a translation where you see it instead of trying to find
+the key that is used for the display string.
+
+To allow this mode on your pages will require some support code in your views:
+
+1. You will need to add a link button that will toggle this mode via a call to:
+
+    ```php
+    \Lang::inPlaceEditing(\Lang::inPlaceEditing());
+    ```
+    
+    This can be done by adding a get handler to your HomeController and corresponding entry in
+    routes.php 
+    
+2. All links that contain translations and need to support the in place edit need to be changed
+   since the in-place-edit mode changes the translation string to a link that opens the edit
+   pop-up. A link cannot contain another link so the following changes need to be made:
+
+    From:
+   
+    ```php 
+    <a href="/some-link">@lang('group.key')</a> 
+    ```
+    
+    To (or its blade equivalent, make sure to use `{!! ifEditTrans(...) !!}` so as not to escape
+    the HTML returned by this function):
+    
+    ```php 
+    <?=ifEditTrans('group.key')?> 
+    <a href="/some-link"><?=noEditTrans('group.key')?></a> 
+    ```
+    
+    Similarly, you don't want links to be embedded in buttons and should use the `noEditTrans()`
+    for translating button labels and using `ifEditTrans()` to generate a link beside the button
+    for editing the button label's translation. This way the UI can still be navigated while
+    in-place-edit mode is on and the translation can be edited.
+    
+    The `noEditTrans()` function will always return the translation string regardless of the
+    in-place-edit mode. So all links in pages that can have this mode turned on should use this
+    function instead of `@lang()`
+    
+    The `ifEditTrans()` function is only needed for those translations that you wish to be
+    editable within the page. By default the function will return a link wrapped in `<br>[]` so it is
+    identifiable as a translation link.
+    
+    You can include multiple `ifEditTrans()` with different parameters for all strings that you
+    will want to edit in the pages. This is also useful for translations that are not visible in
+    the page but you want to expose for editing.
+    
+    The `ifEditTrans()` takes the same parameters as \Lang::trans() with the addition of an
+    extra `$noWrap` boolean, which if true will not wrap the returned edit link in `<br>[]`. The
+    function is defined as:
+    
+    ```php
+    /**
+     * @param       $key
+     * @param array $parameters
+     * @param null  $locale
+     * @param null  $useDB
+     * @param null  $noWrap
+     *
+     * @return mixed
+     */
+    function ifEditTrans($key, $parameters = null, $locale = null, $useDB = null, $noWrap = null)
+    {
+        $trans = App::make('translator');
+        if ($trans->inPlaceEditing()) {
+            /* @var $trans Translator */
+            $text = $trans->getInPlaceEditLink($key, $parameters ?: [], $locale, $useDB);
+            return $noWrap ? $text : "<br>[$text]";
+        }
+        return '';
+    }
+    
+    ```
+    
+3.  Pop-up or drop-down menus can also have editable links but editing them will require two
+    clicks. First click to open the drop-down and click on the edit link. This will open the
+    pop-up but close the drop down menu. Second click to open the drop down will show the menu
+    with the edit pop up opened.
+
+4.  After a translation is edited the group will need to be published before it will display in
+    the page, the same as if it was edited in the LTM Web UI.
+
+    ![LTM Edit In Place](images/LTM-EditInPlace.gif) 

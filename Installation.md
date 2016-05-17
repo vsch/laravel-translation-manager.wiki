@@ -244,3 +244,8 @@ HTML and store the result for a key with the suffix removed. Can be used for tra
 contain HTML. By default this option is disabled. Enabling it would require that you also
 install a package that does the HTML conversion. See
 [[Markdown to HTML conversion|Configuration#markdown-to-html-conversion]]
+
+13. 
+##### Enabling Edit In-Place on you pages
+Allowing edit in-place of your site's pages will require some modification to views to support
+this functionality [[Markdown to HTML conversion|Configuration#markdown-to-html-conversion]]
