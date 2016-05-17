@@ -320,7 +320,7 @@ To allow this mode on your pages will require some support code in your views:
     will toggle this mode:
     
     ```php
-    <a href="/in_place_edit"><?= noEditTrans('laravel-translation-manager::messages.in-place-edit') ?></a>    
+    <a href="/edit_in_place"><?= noEditTrans('laravel-translation-manager::messages.in-place-edit') ?></a>    
     ```
     
 2. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
