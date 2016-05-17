@@ -321,8 +321,9 @@ To allow this mode on your pages will require some support code in your views:
     function instead of `@lang()`
     
     The `ifEditTrans()` function is only needed for those translations that you wish to be
-    editable within the page. By default the function will return a link wrapped in `<br>[]` so it is
-    identifiable as a translation link.
+    editable within the page. By default the function will return a link wrapped in `<br>[]` so
+    it is identifiable as a translation link when in-place-edit is turned on and an empty string
+    when it is not.
     
     You can include multiple `ifEditTrans()` with different parameters for all strings that you
     will want to edit in the pages. This is also useful for translations that are not visible in
