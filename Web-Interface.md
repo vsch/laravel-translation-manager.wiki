@@ -199,3 +199,32 @@ To cancel any modifications hit the <kbd>ESCAPE</kbd> key. To commit changes cli
 popup or hit <kbd>ENTER</kbd>.
 
 ![Screen Shot User Locales Popup](images/ScreenShot_user_locales_popup.png) 
+
+### Source References
+
+Source references are stored in the database for translation keys if they are found using the
+"Add References" button or the `translations:find` command.
+[Artisan Commands: Find Translations In Source]
+
+This will attempt to find all source and view references to translation keys. The search is done
+using regular expressions and some found keys may contain dynamic expressions. Keys that contain
+quotes, `->` or `$` if inside a double quoted string will be ignored because they are assumed to
+be expressions computing the translation keys dynamically.
+
+In the web interface any key that has source references will have an icon at the right edge:
+![Source References Found](images/SourceReferences_Found.png) for keys that were imported or
+added manually and ![Source References Auto Added](images/SourceReferences_AutoAdded.png) that
+were automatically added from found references in the source. A translation key will loose its
+auto-added status once it is published or imported from files.
+
+![Screen Shot Show Refs Icons](images/ScreenShot_ShowRefsIcons.png) 
+
+Clicking on this icon will open a modal dialog showing all files and lines where a reference to
+this `group.key` was found in the source.
+
+![Screen Shot Show Source Refs](images/ScreenShot_ShowSourceRefs.png) 
+
+You may want to update all references if you find that the current snapshot no longer matches
+the source location.
+
+[Artisan Commands: Find Translations In Source]: Artisan-Commands#find-translations-in-source

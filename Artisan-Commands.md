@@ -32,9 +32,10 @@ through the web interface, or via an Artisan command.
 $ php artisan translations:find
 ```
 
-**Please keep in mind that this functionality has not been updated from the original and may
-work poorly or not at all. If you are interested in using it please let me know by opening an
-[issue](../issues) and I will give it some much needed attention.**
+This will attempt to find all source and view references to translation keys. The search is done
+using regular expressions and some found keys may contain dynamic expressions. Keys that contain
+quotes, `->` or `$` if inside a double quoted string will be ignored because they are assumed to
+be expressions computing the translation keys dynamically.
 
 ### Export command
 
