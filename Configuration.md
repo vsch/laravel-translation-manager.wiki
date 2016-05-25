@@ -323,7 +323,14 @@ To allow this mode on your pages will require some support code in your views:
     <a href="/edit_in_place"><?= noEditTrans('laravel-translation-manager::messages.in-place-edit') ?></a>    
     ```
     
-2. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
+2. The current edit in place state is stored in the session store but it is only restored if you
+   call `\Lang::inPlaceEditing()` with no argument.
+
+    You need to add a call to `\Lang::editInPlace()` somewhere in your middleware or service
+    provider that is loaded before handling a request. That way this setting will be restored
+    from the session store.
+    
+3. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
    turned on:
 
     In the page head:
@@ -345,7 +352,7 @@ To allow this mode on your pages will require some support code in your views:
     @endif
     ```
     
-3. All links that contain translations and need to support the in place edit need to be changed
+4. All links that contain translations and need to support the in place edit need to be changed
    since the in-place-edit mode changes the translation string to a link that opens the edit
    pop-up. A link cannot contain another link so the following changes need to be made:
 
@@ -407,12 +414,12 @@ To allow this mode on your pages will require some support code in your views:
     }
     ```
     
-3.  Pop-up or drop-down menus can also have editable links but editing them will require two
+5.  Pop-up or drop-down menus can also have editable links but editing them will require two
     clicks. First click to open the drop-down and click on the edit link. This will open the
     pop-up but close the drop down menu. Second click to open the drop down will show the menu
     with the edit pop up opened.
 
-4.  After a translation is edited the group will need to be published before it will display in
+6.  After a translation is edited the group will need to be published before it will display in
     the page, the same as if it was edited in the LTM Web UI.
 
     ![LTM Edit In Place](images/LTM-EditInPlace.gif) 
