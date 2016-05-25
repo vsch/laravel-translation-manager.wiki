@@ -22,6 +22,7 @@ system with a ton of practical functionality.
 - [[Web Interface]]
 - [[Installation]] (For Laravel 4.2 [[Installation 4.2]])
 - [[Configuration]] (For Laravel 4.2 [[Configuration 4.2]])
+- [[Enabling Edit In Place On Site Pages]]
 - [[Artisan Commands]]
 - [Features](#features)
 - [Yandex Translation Supported Languages](#yandex-translation-supported-languages)
