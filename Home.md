@@ -119,24 +119,33 @@ system with a ton of practical functionality.
 
 ## Yandex Translation Supported Languages
 
-You can find an up to date list here: 
-<https://tech.yandex.com/translate/doc/dg/concepts/langs-docpage/> 
+You can find an up to date list here:
+<https://tech.yandex.com/translate/doc/dg/concepts/api-overview-docpage/>
 
-| Language   | Locale | Language   | Locale | Language   | Locale |
-|------------|--------|------------|--------|------------|--------|
-| Albanian   | sq     | French     | fr     | Norwegian  | no     |
-| Arabian    | ar     | Georgian   | ka     | Polish     | pl     |
-| Armenian   | hy     | German     | de     | Portuguese | pt     |
-| Azeri      | az     | Greek      | el     | Romanian   | ro     |
-| Belarusian | be     | Hebrew     | he     | Russian    | ru     |
-| Bosnian    | bs     | Hungarian  | hu     | Spanish    | es     |
-| Bulgarian  | bg     | Icelandic  | is     | Serbian    | sr     |
-| Catalan    | ca     | Indonesian | id     | Slovak     | sk     |
-| Croatian   | hr     | Italian    | it     | Slovenian  | sl     |
-| Czech      | cs     | Japanese   | ja     | Swedish    | sv     |
-| Chinese    | zh     | Korean     | ko     | Thai       | th     |
-| Danish     | da     | Latvian    | lv     | Turkish    | tr     |
-| Dutch      | nl     | Lithuanian | lt     | Ukrainian  | uk     |
-| English    | en     | Macedonian | mk     | Vietnamese | vi     |
-| Estonian   | et     | Malay      | ms     |            |        |
-| Finnish    | fi     | Maltese    | mt     |            |        |
+| Language         | Locale | Language   | Locale | Language  | Locale |
+|------------------|:------:|------------|:------:|-----------|:------:|
+| Azerbaijan       |   az   | Italian    |   it   | Serbian   |   sr   |
+| Albanian         |   sq   | Icelandic  |   is   | Sinhala   |   si   |
+| English          |   en   | Spanish    |   es   | Slovakian |   sk   |
+| Arabic           |   ar   | Kazakh     |   kk   | Slovenian |   sl   |
+| Armenian         |   hy   | Kannada    |   kn   | Swahili   |   sw   |
+| Afrikaans        |   af   | Catalan    |   ca   | Tajik     |   tg   |
+| Basque           |   eu   | Kyrgyz     |   ky   | Thai      |   th   |
+| Bashkir          |   ba   | Chinese    |   zh   | Tagalog   |   tl   |
+| Belarusian       |   be   | Korean     |   ko   | Tamil     |   ta   |
+| Bengali          |   bn   | Latin      |   la   | Tatar     |   tt   |
+| Bulgarian        |   bg   | Latvian    |   lv   | Turkish   |   tr   |
+| Bosnian          |   bs   | Lithuanian |   lt   | Udmurt    |  udm   |
+| Welsh            |   cy   | Malagasy   |   mg   | Uzbek     |   uz   |
+| Hungarian        |   hu   | Malay      |   ms   | Ukrainian |   uk   |
+| Vietnamese       |   vi   | Maltese    |   mt   | Urdu      |   ur   |
+| Haitian (Creole) |   ht   | Macedonian |   mk   | Finish    |   fi   |
+| Galician         |   gl   | Mongolian  |   mn   | French    |   fr   |
+| Dutch            |   nl   | German     |   de   | Hindi     |   hi   |
+| Greek            |   el   | Norwegian  |   no   | Croatian  |   hr   |
+| Georgian         |   ka   | Punjabi    |   pa   | Czech     |   cs   |
+| Gujarati         |   gu   | Persian    |   fa   | Swedish   |   sv   |
+| Danish           |   da   | Polish     |   pl   | Estonian  |   et   |
+| Hebrew           |   he   | Portuguese |   pt   | Japanese  |   ja   |
+| Indonesian       |   id   | Romanian   |   ro   |           |        |
+| Irish            |   ga   | Russian    |   ru   |           |        |
