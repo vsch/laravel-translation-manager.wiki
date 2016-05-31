@@ -1,69 +1,69 @@
+Once you have imported your translation (via buttons or command), you can view them in the web
+interface (on the url you defined the with the controller). You can click on a translation and
+an edit field will popup. All translations are saved when the edit dialog is closed unless it is
+closed with the cancel button. Clicking anywhere on the page outside the edit dialog will save
+the current changes. When a translation is not yet created in a different locale, you can also
+just edit it to create it.
 
-Once you have imported your translation (via buttons or command), you can view them in the web 
-interface (on the url you defined the with the controller). You can click on a translation and 
-an edit field will popup. All translations are saved when the edit dialog is closed unless it is 
-closed with the cancel button. Clicking anywhere on the page outside the edit dialog will save 
-the current changes. When a translation is not yet created in a different locale, you can also 
-just edit it to create it. 
-
-Using the buttons on the web interface, you can import/export the translations. For publishing 
-translations, make sure your application can write to the language directory or optionally 
-configure it to do in-database publishing using the cache by seting the config file 
-`indatabase_publish` value to 1 or 2. See: [[Configuration]] 
+Using the buttons on the web interface, you can import/export the translations. For publishing
+translations, make sure your application can write to the language directory or optionally
+configure it to do in-database publishing using the cache by seting the config file
+`indatabase_publish` value to 1 or 2. See: [[Configuration]]
 
 ![Screen Shot Main](images/ScreenShot_main.png)
 
 ### Database, Locales and Working Set
 
-![Locale Interface](images/ScreenShot_locale_interface.png) 
+![Locale Interface](images/ScreenShot_locale_interface.png)
 
-1. The web interface lets you select alternate database connection. To setup alternate 
-   connections see: [[Configuration]]. This element will only be displayed if at least one 
-   alternate connection is defined and the current user has the `admin_translations` ability. 
-   See: [[Installation: step 8|Installation#setting-up-user-authorization]] 
-2. The web interface lets you select the locales used in the interface. 
+1. The web interface lets you select alternate database connection. To setup alternate
+   connections see: [[Configuration]]. This element will only be displayed if at least one
+   alternate connection is defined and the current user has the `admin_translations` ability.
+   See: [[Installation: step 8|Installation#setting-up-user-authorization]]
+2. The web interface lets you select the locales used in the interface.
     1. interface: locale used to display the translator web interface.
-    2. translate: locale that you are currently translating, so it is moved to the second column 
-       in the translation table. You are free to edit any translation displayed on the page. 
-       Translation assistance is available to translate from the primary locale to the locale of 
-       the string you are editing. 
-    3. primary: the locale used to provide the source text and locale for translations. Also 
-       lists it as the first locale in the translation table. 
-2. toggle edit in place mode. The "Edit In Place" mode will allow you to edit all Translation 
-   Manager web interface translation strings right in the page. 
-3. You can select which additional locales to display on the page by checking the locales and 
-   clicking on the 'Working Set' button to apply your selection. For convenience you can clear 
-   all via the "None" or set all via the "All" buttons. 
-4. Usage info options. This is only displayed if you have enabled the `log_key_usage_info` in 
-   your config file. This collects keys which are requested from the translation service. 
+    2. translate: locale that you are currently translating, so it is moved to the second column
+       in the translation table. You are free to edit any translation displayed on the page.
+       Translation assistance is available to translate from the primary locale to the locale of
+       the string you are editing.
+    3. primary: the locale used to provide the source text and locale for translations. Also
+       lists it as the first locale in the translation table.
+3. toggle edit in place mode. The "Edit In Place" mode will allow you to edit all Translation
+   Manager web interface translation strings right in the page.
+4. You can select which additional locales to display on the page by checking the locales and
+   clicking on the 'Working Set' button to apply your selection. For convenience you can clear
+   all via the "None" or set all via the "All" buttons.
+5. Usage info options. This is only displayed if you have enabled the `log_key_usage_info` in
+   your config file. This collects keys which are requested from the translation service.
     1. Set Usage Info, sets the currently selected options.
-    2. Show Usage Info, will gray out key names that have not been marked as used by the 
-       translation service since the last reset usage info was done. 
-    3. Reset Usage Info, select this option and press the `Set Usage Info` button to reset all 
-       usage information. This step was deliberately made unusual and requiring two steps so 
-       that you don't accidentally erase the usage information. 
+    2. Show Usage Info, will gray out key names that have not been marked as used by the
+       translation service since the last reset usage info was done.
+    3. Reset Usage Info, select this option and press the `Set Usage Info` button to reset all
+       usage information. This step was deliberately made unusual and requiring two steps so
+       that you don't accidentally erase the usage information.
 
-    It is recommended that you don't make the decision solely on this mechanism to delete keys. 
-    It is simply a guidance not a definitive statement that the translation key is not used. It 
-    may only be used in some rare condition that no one encountered. However, it is a good start 
-    to investigate whether some cleanup is needed. 
+    It is recommended that you don't make the decision solely on this mechanism to delete keys.
+    It is simply a guidance not a definitive statement that the translation key is not used. It
+    may only be used in some rare condition that no one encountered. However, it is a good start
+    to investigate whether some cleanup is needed.
 
 ### Edit In Place
 
-The "Edit In Place" button will allow you to edit all Translation Manager web interface 
-translation strings right in the page. If you want to try this mode you will need to publish the 
-Translation Manager language files to your project so you can view and edit them in the web 
-interface, as described in [[Installation: step 10|Installation#overriding-the-web-interface-translations]]. 
+The "Edit In Place" button will allow you to edit all Translation Manager web interface
+translation strings right in the page. If you want to try this mode you will need to publish the
+Translation Manager language files to your project so you can view and edit them in the web
+interface, as described in
+[[Installation: step 10|Installation#overriding-the-web-interface-translations]].
 
-You can also add this ability to your web pages but it will take a few modifications to the 
-views. The instructions on how to do this are not yet complete but you can also see how the 
-index.blade.php file generates buttons from `a` links and in forms. The future location of these 
-instructions will be at [[Supporting In Place Edit Mode]] 
+You can also add this ability to your web pages but it will take a few modifications to the
+views. The instructions on how to do this are not yet complete but you can also see how the
+index.blade.php file generates buttons from `a` links and in forms. The future location of these
+instructions will be at [[Supporting In Place Edit Mode]]
 
 ### Dashboard View
 
-Here you can see a summary by group what was deleted, changed or is missing in the translation 
-files. The group is a link that will display its translations for editing. 
+Here you can see a summary by group what was deleted, changed or is missing in the translation
+files. The group is a link that will display its translations for editing.
 
 ### Translation filters
 
@@ -82,40 +82,40 @@ expression pattern in the text box. Blank will match all keys.
 All changes to translations are done via this pop-up. It has convenience buttons to help with
 frequent operations.
 
-1. Save changes. Additionally you can click anywhere on the page to have your changes saved.
+ 1. Save changes. Additionally you can click anywhere on the page to have your changes saved.
 
-2. Cancel. No changes are saved.
+ 2. Cancel. No changes are saved.
 
-3. Convert translation key to text. The resulting text will be the text of the translation key
-   with . - _ changed to spaces and all words capitalized. Useful for generating text from keys
-   quickly.
+ 3. Convert translation key to text. The resulting text will be the text of the translation key
+    with . - _ changed to spaces and all words capitalized. Useful for generating text from keys
+    quickly.
 
     This button appears when editing the primary locale. For all others it is replaced by image
-    13. In this case it replaces the translation text with the translated text of the primary 
-    locale. 
+    13. In this case it replaces the translation text with the translated text of the primary
+    locale.
 
     If the primary locale is a `choice()` format text then will attempt to create translated
     version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of
-    5. For all other languages just two: singular and plural for count of 2. 
+    5. For all other languages just two: singular and plural for count of 2.
 
-4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will
-   convert the translation key text to singular|plural. When editing any other locales will
-   simply duplicate the entered text separated by | for manual editing.
+ 4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will
+    convert the translation key text to singular|plural. When editing any other locales will
+    simply duplicate the entered text separated by | for manual editing.
 
-5. Capitalize every word
+ 5. Capitalize every word
 
-6. Lowercase all text
+ 6. Lowercase all text
 
-7. Copy text (simulated clipboard copy, value preserved as long as the page is not replaced). 
+ 7. Copy text (simulated clipboard copy, value preserved as long as the page is not replaced).
 
-8. Paste text that was copied with 7.
+ 8. Paste text that was copied with 7.
 
-9. Restore text to what it was when the pop-up was opened.
+ 9. Restore text to what it was when the pop-up was opened.
 
 10. Restore text to last published or last imported value.
 
-11. Title shows: `[locale] group.key` that is being edited. Useful in 'in place edit' mode to 
-    find the translation id of some text on the page. 
+11. Title shows: `[locale] group.key` that is being edited. Useful in 'in place edit' mode to
+    find the translation id of some text on the page.
 
 12. Text editing area.
 
@@ -152,9 +152,9 @@ Here you can copy/delete/move keys with an optional wildcard character \*, but o
 or a prefix. The corresponding source and destination strings must have the \* use: as suffix,
 prefix or not used.
 
-The preview button will let you see what the patterns match and what the resulting operation 
-will affect. Copy or Move will delete destination keys that already exist and replace them with 
-the new copied/moved keys. 
+The preview button will let you see what the patterns match and what the resulting operation
+will affect. Copy or Move will delete destination keys that already exist and replace them with
+the new copied/moved keys.
 
 You can specify a key with a group, if no group given then the current group will be used. This
 way you can copy/move keys between groups.
@@ -171,7 +171,7 @@ Example of preview/copy/move:
 
 Click on the panel to expand it.
 
-Here you can translate between the primary locale and the translating locale. 
+Here you can translate between the primary locale and the translating locale.
 
 ![Translation Helpers](images/ScreenShot_translation_helpers.png)
 
@@ -198,7 +198,7 @@ a smaller working set of locales.
 To cancel any modifications hit the <kbd>ESCAPE</kbd> key. To commit changes click outside the
 popup or hit <kbd>ENTER</kbd>.
 
-![Screen Shot User Locales Popup](images/ScreenShot_user_locales_popup.png) 
+![Screen Shot User Locales Popup](images/ScreenShot_user_locales_popup.png)
 
 ### Source References
 
@@ -217,12 +217,12 @@ added manually and ![Source References Auto Added](images/SourceReferences_AutoA
 were automatically added from found references in the source. A translation key will loose its
 auto-added status once it is published or imported from files.
 
-![Screen Shot Show Refs Icons](images/ScreenShot_ShowRefsIcons.png) 
+![Screen Shot Show Refs Icons](images/ScreenShot_ShowRefsIcons.png)
 
 Clicking on this icon will open a modal dialog showing all files and lines where a reference to
 this `group.key` was found in the source.
 
-![Screen Shot Show Source Refs](images/ScreenShot_ShowSourceRefs.png) 
+![Screen Shot Show Source Refs](images/ScreenShot_ShowSourceRefs.png)
 
 You may want to update all references if you find that the current snapshot no longer matches
 the source location.

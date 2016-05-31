@@ -1,4 +1,3 @@
-
 This package was originally based on Barry vd. Heuvel's excellent
 [barryvdh/laravel-translation-manager](https://github.com/barryvdh/laravel-translation-manager)
 package.

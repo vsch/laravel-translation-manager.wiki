@@ -37,17 +37,18 @@ organize your translation files.
     the form 'vendor/package'. These will have a group prefix of `vnd:` in the database and web
     interface to distinguish them from the standard Laravel package namespaces
 
-The default configuration file also has entries for two packages whose translation files' 
-location and naming convention does not follow Laravel conventions and require more tweaking to 
-allow import/export of their language files. These non-standard layouts can only be included in 
-the `wbn:` or `vnd:` prefixed namespaces. 
+The default configuration file also has entries for two packages whose translation files'
+location and naming convention does not follow Laravel conventions and require more tweaking to
+allow import/export of their language files. These non-standard layouts can only be included in
+the `wbn:` or `vnd:` prefixed namespaces.
 
 ## Modifying the default Views
 
-If you published the views to your project in [[Installation: step 11|Installation#customizing-views]] then
-you can customize them to your liking. The package view directory also contains a
-`layouts/master.blade.php` file for a default layout. The intent is for you to provide your own
-master layout that the index.blade.php will extend so it can match your site's style.
+If you published the views to your project in
+[[Installation: step 11|Installation#customizing-views]] then you can customize them to your
+liking. The package view directory also contains a `layouts/master.blade.php` file for a default
+layout. The intent is for you to provide your own master layout that the index.blade.php will
+extend so it can match your site's style.
 
 ## Enabling per locale user access control
 
@@ -67,15 +68,15 @@ prefixed abilities:
 - `ltm-admin-translations` true/false if user can administer translations
 
 - `ltm-bypass-lottery` true/false if user bypasses the missing key lottery and all missing keys
-  are displayed for the user. 
+  are displayed for the user.
 
 - **`ltm-list-editors`** true/false if user can manage per locale user list. This the ability
   function takes 3 parameters:
-    
+
     1. `$user` - the currently logged in user
-    
+
     2. `$connection_name` - current connection name, '' or null means default
-    
+
     3. `&$user_list` - reference in which to return the list of users that can be managed by the
        currently logged in user.
 
@@ -89,7 +90,7 @@ prefixed abilities:
         middleware authorization mechanism.
 
 These abilities should be defined in the app's `AuthServiceProvider::boot` function. Here is an
-example: 
+example:
 
 ```php
 $gate->define('ltm-admin-translations', function ($user) {
@@ -123,12 +124,12 @@ $gate->define('ltm-list-editors', function ($user, $connection_name, &$user_list
 });
 ```
 
-**NOTE** If the user id is not found in the table or if the `locales` list is null or empty
-then the user will have access to **all** locales.
+**NOTE** If the user id is not found in the table or if the `locales` list is null or empty then
+the user will have access to **all** locales.
 
-| Column    | Type               | Description                                                                                                         |
-|-----------|--------------------|---------------------------------------------------------------------------------------------------------------------|
-| `user_id` | `unsigned integer` | value returned by `Auth::id()`                                                                                      |
+| Column    | Type               | Description                                                                                                           |
+|-----------|--------------------|-----------------------------------------------------------------------------------------------------------------------|
+| `user_id` | `unsigned integer` | value returned by `Auth::id()`                                                                                        |
 | `locales` | `text`             | comma separated list of locales the user is allowed to modify. `null` or an empty string means can modify any locale. |
 
 Users who do not have access to a locale will not be allowed to modify its translations. They
@@ -140,7 +141,7 @@ If you have your translation table(s) in a database other than the default used 
 connection you will need to define another database connection that has this database as the
 default and define a default connection to use the for translation manager database access. By
 default this is will be the default database connection defined in your Laravel database config
-file. 
+file.
 
 Laravel 5 does not handle changing the connection's database consistently. Previous attempts to
 allow overriding the database name via the config file produced inconsistent results.
@@ -194,8 +195,8 @@ use to access the production server's translations from my local development env
     ),
 ```
 
-The option is an array of environment names which in turn contain database connection names 
-which list the options to use for that connection. 
+The option is an array of environment names which in turn contain database connection names
+which list the options to use for that connection.
 
 `description`
 :   the string to use in the web interface combo box to represent this connection. If the
@@ -208,7 +209,7 @@ which list the options to use for that connection.
     translations from the cache. Note that with `indatabase_publish` set to 1 or 2 publishing
     will not reset the changed flag for translations and these will continue to show up in the
     dashboard as `changed`.
-    
+
     - 0: use files only and publish to files.
     - 1: use cache for publishing modifications. No files are written out
     - 2: use cache for publishing modifications but also write out the files. Useful for
@@ -219,15 +220,15 @@ which list the options to use for that connection.
 :   the connection name to use for this connection when retrieving the user list for user access
     admin. If this entry is missing, null or an empty string then the connection name used for
     translation manager tables will be used for user list retrieval. Only used if
-    `user_locales_enabled` is true. 
+    `user_locales_enabled` is true.
 
-* After updating the remote translations you need to go into translations page on the remote 
-  server and do a `publish all` so that either the files or the cache is updated with new 
-  translations. 
-                            
-* After deploying a new version of the application, with updated translation files on the 
-  servers, you should do an `Import` with `Only add new translations`. This will import any new 
-  translations and reset the cache. 
+* After updating the remote translations you need to go into translations page on the remote
+  server and do a `publish all` so that either the files or the cache is updated with new
+  translations.
+
+* After deploying a new version of the application, with updated translation files on the
+  servers, you should do an `Import` with `Only add new translations`. This will import any new
+  translations and reset the cache.
 
 ## Markdown to HTML conversion
 
@@ -251,7 +252,7 @@ This option is for now experimental. ie. Evolving. There are a few limitations:
   converted.
 
 * A new button will appear in the edit pop-up for markdown keys:
-  ![Screen Shot edit clean markdown](images/ScreenShot_edit_clean_markdown.png) 
+  ![Screen Shot edit clean markdown](images/ScreenShot_edit_clean_markdown.png)
 
     This button removes unnecessary line breaks in the translation text or a selected part of
     it. Uses very rudimentary string manipulation and not proper markdown parsing. No checking
@@ -262,15 +263,14 @@ This option is for now experimental. ie. Evolving. There are a few limitations:
   `'-md'`, `'--md'`, `'-md-'`
 
 * **Do not use:**
-    * `'.md'` or anything with a period. It denotes a nested array key for
-      translations.
+    * `'.md'` or anything with a period. It denotes a nested array key for translations.
     * multi-byte characters in the suffix. non-multi-byte string operations are used in
       manipulating the key.
     * keys that will cause issues in jQuery because keys are used to create jQueries with keys
       assumed to be valid element id's
     * colons `:` since these are used to delimit package translation groups
     * any suffix with `+`, `@` these fail in the JavaScript code used in the web UI.
-    
+
     You get the picture. Try a suffix out and if it works for you great. If not try another one
     or if you are up to it, fix the code to handle the failing suffix and post a PR.
 

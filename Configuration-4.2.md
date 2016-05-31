@@ -1,4 +1,3 @@
-
 The config file `app/config/packages/laravel-translation-manager/config.php` has comments that
 provide a description for each option. Note that when `admin_enabled` is set to false then
 translation management is limited to editing existing translations all other operations have to

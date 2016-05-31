@@ -1,4 +1,3 @@
-
 The instructions on how to do this are not yet complete but you can also see how the
 index.blade.php file, in the package's `resources/views` directory, generates buttons from `a`
 links and in forms using formSubmit() function to generate the submit button.

@@ -16,7 +16,7 @@ system with a ton of practical functionality.
   system to the production database.
 
 ![Translation Manager Screenshot](wiki/images/ScreenShot_main.png)
-                                   
+
 ## Table of Contents
 
 - [[Web Interface]]
@@ -91,7 +91,7 @@ system with a ton of practical functionality.
   the annoyance of either a confirmation for every delete or an Oh! S--t, I hit the wrong key.
 - translation page has a dash board view showing all unpublished changes, missing translations
   and deleted translations.
-- handling package translation overrides located in `resources/lang/vendor/{package}/{locale}` 
+- handling package translation overrides located in `resources/lang/vendor/{package}/{locale}`
 - handling of translation files in subdirectories both the `resources/lang/{locale}/` and
   package override translations in `resources/lang/vendor/{package}/{locale}` to allow managing
   package translation overrides.
@@ -104,8 +104,8 @@ system with a ton of practical functionality.
 - in place edit mode inside the search dialog to allow editing of translation in the search
   result.
 - Yandex translation API for assisting in the translation process.
-- extra buttons added to the bootstrap x-edit component for frequent operations: 
-    - change case of translation or selection within translation: lowercase, first cap 
+- extra buttons added to the bootstrap x-edit component for frequent operations:
+    - change case of translation or selection within translation: lowercase, first cap
     - create plural forms for use in `choice()`, currently English is automatically created and
       Russian will do its best by using Yandex translator to derive the plural forms.
     - recall translation text from last saved or last published.
