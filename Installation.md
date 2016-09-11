@@ -84,10 +84,9 @@
     **If you are upgrading from version 2.0.x of LTM** you need to remove the dependency to
     UserPrivilegeMapper from your application facade alias array, shown commented out above.
 
-    
- 4. 
+ 4.     
     ##### Publishing and running migrations
- 
+    
     You need to publish then run the migrations for this package:
 
     ```bash
@@ -109,8 +108,7 @@
     translation related tables. See
     [[Changing the database name|Configuration#changing-the-database-name]]
 
-    
- 5. 
+ 5.     
     ##### Publishing the configuration
     
     You need to publish the config file for this package. This will add the file
@@ -157,9 +155,9 @@
     ],
     ```
     
- 8. 
+ 8.     
     ##### Setting up user authorization
- 
+    
     TranslationManager uses Laravel 5.2 abilities for providing authorization for various
     translation functions. These abilities can be defined in the app's
     `AuthServiceProvider::boot` function, see example below.
@@ -239,10 +237,9 @@
     key in the `config/laravel-translation-manager.php` file, it is free to get and use. See:
     <https://tech.yandex.com/translate/>
 
-    
-10. 
+10.     
     ##### Overriding the Web Interface Translations
-
+    
     If you want to override the Translation Manager web interface translations or add another
     locale you will need to publish the language files to your project by executing:
 
@@ -253,10 +250,9 @@
     This will copy the translations to your project and allow you to view/edit them in the
     translation manager web interface.
 
-    
-11. 
+11.     
     ##### Customizing Views
-
+    
     If you want to customize views for the Translation Manager web interface you will need to
     publish the views to your project by executing:
 
@@ -268,20 +264,18 @@
     `resources/views/vendor/laravel-translation-manager` directory. See:
     [[Modifying the default Views|Configuration#modifying-the-default-views]]
 
-    
-12. 
+12.     
     ##### Markdown to HTML conversion
-
+    
     This option can be used to automatically convert translations for keys with a given suffix
     to HTML and store the result for a key with the suffix removed. Can be used for translations
     that contain HTML. By default this option is disabled. Enabling it would require that you
     also install a package that does the HTML conversion. See
     [[Markdown to HTML conversion|Configuration#markdown-to-html-conversion]]
 
-    
-13. 
+13.     
     ##### Enabling Edit In-Place on you pages
-
+    
     Allowing edit in-place of your site's pages will require some modification to views to
     support this functionality
     [[Markdown to HTML conversion|Configuration#markdown-to-html-conversion]]
