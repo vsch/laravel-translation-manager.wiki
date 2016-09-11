@@ -58,7 +58,7 @@ interface, as described in
 You can also add this ability to your web pages but it will take a few modifications to the
 views. The instructions on how to do this are not yet complete but you can also see how the
 index.blade.php file generates buttons from `a` links and in forms. The future location of these
-instructions will be at [[Supporting In Place Edit Mode]]
+instructions will be at [[Enabling Edit In Place On Site Pages]]
 
 ### Dashboard View
 
