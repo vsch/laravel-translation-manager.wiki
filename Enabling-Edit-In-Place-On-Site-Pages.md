@@ -14,6 +14,9 @@ This in place edit mode is available thanks to GitHub user
 [yurtesen](https://github.com/yurtesen) who graciously provided a PR with the implementation.
 This in place edit mode is set as default in the config file.
 
+![In Place Edit Mode 2](images/InPlaceEditMode2.gif) 
+
+
 To allow this mode on your pages will require some support code in your views:
 
 1. In the `config/laravel-translation-manager.php` set the `'inplace_edit_mode' => 2,`
