@@ -130,6 +130,10 @@
     `routes/web.php` file:
 
     ```php
+    use Vsch\TranslationManager\Translator;
+    ```
+    
+    ```php
     \Route::group(['middleware' => 'web', 'prefix' => 'translations'], function () {
         Translator::routes();
     });
