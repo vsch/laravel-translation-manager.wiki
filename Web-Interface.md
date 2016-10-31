@@ -82,13 +82,13 @@ expression pattern in the text box. Blank will match all keys.
 All changes to translations are done via this pop-up. It has convenience buttons to help with
 frequent operations.
 
- 1. Save changes. Additionally you can click anywhere on the page to have your changes saved.
+1. Save changes. Additionally you can click anywhere on the page to have your changes saved.
 
- 2. Cancel. No changes are saved.
+2. Cancel. No changes are saved.
 
- 3. Convert translation key to text. The resulting text will be the text of the translation key
-    with . - _ changed to spaces and all words capitalized. Useful for generating text from keys
-    quickly.
+3. Convert translation key to text. The resulting text will be the text of the translation key
+   with . - _ changed to spaces and all words capitalized. Useful for generating text from keys
+   quickly.
 
     This button appears when editing the primary locale. For all others it is replaced by image
     13. In this case it replaces the translation text with the translated text of the primary
@@ -98,19 +98,19 @@ frequent operations.
     version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of
     5. For all other languages just two: singular and plural for count of 2.
 
- 4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will
-    convert the translation key text to singular|plural. When editing any other locales will
-    simply duplicate the entered text separated by | for manual editing.
+4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will
+   convert the translation key text to singular|plural. When editing any other locales will
+   simply duplicate the entered text separated by | for manual editing.
 
- 5. Capitalize every word
+5. Capitalize every word
 
- 6. Lowercase all text
+6. Lowercase all text
 
- 7. Copy text (simulated clipboard copy, value preserved as long as the page is not replaced).
+7. Copy text (simulated clipboard copy, value preserved as long as the page is not replaced).
 
- 8. Paste text that was copied with 7.
+8. Paste text that was copied with 7.
 
- 9. Restore text to what it was when the pop-up was opened.
+9. Restore text to what it was when the pop-up was opened.
 
 10. Restore text to last published or last imported value.
 
@@ -228,3 +228,4 @@ You may want to update all references if you find that the current snapshot no l
 the source location.
 
 [Artisan Commands: Find Translations In Source]: Artisan-Commands#find-translations-in-source
+

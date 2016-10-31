@@ -123,7 +123,7 @@ You can find an up to date list here:
 <https://tech.yandex.com/translate/doc/dg/concepts/api-overview-docpage/>
 
 | Language         | Locale | Language   | Locale | Language  | Locale |
-|------------------|:------:|------------|:------:|-----------|:------:|
+|:-----------------|:------:|:-----------|:------:|:----------|:------:|
 | Azerbaijan       |   az   | Italian    |   it   | Serbian   |   sr   |
 | Albanian         |   sq   | Icelandic  |   is   | Sinhala   |   si   |
 | English          |   en   | Spanish    |   es   | Slovakian |   sk   |
