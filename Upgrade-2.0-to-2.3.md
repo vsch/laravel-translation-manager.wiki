@@ -34,4 +34,4 @@ sure you make the following changes:
     
 2. You may want to switch to in place editing mode that does not affect layout. See
    [[Enabling Layout Non Modifying In Place Edit|Enabling Edit In Place On Site Pages#enabling-layout-non-modifying-in-place-edit]]
-   
+
