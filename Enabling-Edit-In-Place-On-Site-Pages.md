@@ -14,7 +14,8 @@ This in place edit mode is available thanks to GitHub user
 [yurtesen](https://github.com/yurtesen) who graciously provided a PR with the implementation.
 This in place edit mode is set as default in the config file.
 
-![In Place Edit Mode 2](images/InPlaceEditMode2.gif)
+![In Place Edit Mode 2](images/InPlaceEditMode2.gif) 
+
 
 To allow this mode on your pages will require some support code in your views:
 
@@ -86,9 +87,9 @@ so that all translations relating to an element of the the page can be edited.
 
 To allow this mode on your pages will require some support code in your views:
 
-1. In the `config/laravel-translation-manager.php` set the `'inplace_edit_mode' => 1,`
+ 1. In the `config/laravel-translation-manager.php` set the `'inplace_edit_mode' => 1,`
 
-2. You will need to add a link that will toggle this mode via the url:
+ 2. You will need to add a link that will toggle this mode via the url:
 
     ```php
     <a href="{{ url('/'.config('laravel-translation-manager.route')['prefix'].'/toggle-in-place-edit') }}">
@@ -96,15 +97,15 @@ To allow this mode on your pages will require some support code in your views:
     </a>
     ```
     
-3. The current edit in place state is stored in the session store but it is only restored if you
-   call `\Lang::inPlaceEditing()` with no argument.
+ 3. The current edit in place state is stored in the session store but it is only restored if
+    you call `\Lang::inPlaceEditing()` with no argument.
 
     You need to add a call to `\Lang::editInPlace()` somewhere in your middleware or service
     provider that is loaded before handling a request. That way this setting will be restored
     from the session store.
 
-4. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
-   turned on. The meta part is needed to allow CSRF token handling for AJAX translation calls.
+ 4. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
+    turned on. The meta part is needed to allow CSRF token handling for AJAX translation calls.
 
     In the page head:
 
@@ -126,9 +127,9 @@ To allow this mode on your pages will require some support code in your views:
     @endif
     ```
     
-5. All links that contain translations and need to support the in place edit need to be changed
-   since the in-place-edit mode changes the translation string to a link that opens the edit
-   pop-up. A link cannot contain another link so the following changes need to be made:
+ 5. All links that contain translations and need to support the in place edit need to be changed
+    since the in-place-edit mode changes the translation string to a link that opens the edit
+    pop-up. A link cannot contain another link so the following changes need to be made:
 
     From:
 
@@ -195,12 +196,12 @@ To allow this mode on your pages will require some support code in your views:
     }
     ```
     
-6. Pop-up or drop-down menus can also have editable links but editing them will require two
-   clicks. First click to open the drop-down and click on the edit link. This will open the
-   pop-up but close the drop down menu. Second click to open the drop down will show the menu
-   with the edit pop up opened.
+ 6. Pop-up or drop-down menus can also have editable links but editing them will require two
+    clicks. First click to open the drop-down and click on the edit link. This will open the
+    pop-up but close the drop down menu. Second click to open the drop down will show the menu
+    with the edit pop up opened.
 
-7. After a translation is edited the group will need to be published before it will display in
-   the page, the same as if it was edited in the LTM Web UI.
+ 7. After a translation is edited the group will need to be published before it will display in
+    the page, the same as if it was edited in the LTM Web UI.
 
     ![LTM Edit In Place](images/LTM-EditInPlace.gif)

@@ -18,6 +18,7 @@ corresponding values referring to vendor name, package name, locale string and t
 group. The translation group will consist of optional sub-directory tree and the file name,
 allowing you to organize your translation files.
 
+
 | Location<br>Description                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `/app/lang/{locale}/{group}.php`                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -49,38 +50,40 @@ language files you can configure the `db_connections` option in the config file.
 use to access the production server's translations from my local development environment:
 
 ```php
-/**
- * @type array      list of alternate database connections with
- *                  their properties indexed by app()->environment() value,
- *                  default connection settings are taken from config,
- *                  so only add alternate connections
- *
- *                  description is used to display the connection name,
- *                  default connection is displayed as 'default' in
- *                  the web interface.
- */
-'db_connections' => array(
-    'local' => array(
-        'mysql_prd' => array(
-            'description' => 'production',
-            'indatabase_publish' => 2,
+    /**
+     * @type array      list of alternate database connections with
+     *                  their properties indexed by app()->environment() value,
+     *                  default connection settings are taken from config,
+     *                  so only add alternate connections
+     *
+     *                  description is used to display the connection name,
+     *                  default connection is displayed as 'default' in
+     *                  the web interface.
+     */
+    'db_connections' => array(
+        'local' => array(
+            'mysql_prd' => array(
+                'description' => 'production',
+                'indatabase_publish' => 2,
+            ),
         ),
     ),
-),
 ```
 
 The option is an array of environment names which in turn contain database connection names
 which list the options to use for that connection.
 
-description : the string to use in the web interface combo box to represent this connection. If
-the description is empty or missing then the connection name will be used.
+description
+:   the string to use in the web interface combo box to represent this connection. If the
+    description is empty or missing then the connection name will be used.
 
-indatabase_publish : the setting for `indatabase_publish` to use for this connection. If this
-option is missing then the global configuration `indatabase_publish` will be used. Setting this
-value to 2, will write to the local translation files but leave the database in a state to serve
-changed translations from the cache. Note that with `indatabase_publish` set to 1 or 2
-publishing will not reset the changed flag for translations and these will continue to show up
-in the dashboard as `changed`.
+indatabase_publish
+:   the setting for `indatabase_publish` to use for this connection. If this option is missing
+    then the global configuration `indatabase_publish` will be used. Setting this value to 2,
+    will write to the local translation files but leave the database in a state to serve changed
+    translations from the cache. Note that with `indatabase_publish` set to 1 or 2 publishing
+    will not reset the changed flag for translations and these will continue to show up in the
+    dashboard as `changed`.
 
 * After updating the remote translations you need to go into translations page on the remote
   server and do a `publish all` so that either the files or the cache is updated with new
