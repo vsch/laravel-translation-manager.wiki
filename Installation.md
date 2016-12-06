@@ -270,7 +270,7 @@
     [[Modifying the default Views|Configuration#modifying-the-default-views]]
 
 12.     
-    ##### Markdown to HTML conversion
+    ##### Markdown to HTML conversion   
     
     This option can be used to automatically convert translations for keys with a given suffix
     to HTML and store the result for a key with the suffix removed. Can be used for translations
