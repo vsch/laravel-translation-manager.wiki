@@ -54,7 +54,8 @@ To allow this mode on your pages will require some support code in your views:
     The `getEditableTranslationsButton()` function is a convenience you can use anything that
     works for you by following the code of this function as an example.
     
-    See: [search](https://github.com/vsch/laravel-translation-manager/blob/master/resources/views/layouts/master.blade.php#L32-L36) 
+    See:
+    [master.blade.php](https://github.com/vsch/laravel-translation-manager/blob/master/resources/views/layouts/master.blade.php#L32-L36)
 
 :warning: The only translations that you will be able to edit are ones that were queried in the
 generated page before the call to the `getEditableLinksOnly()` or the `getEditableLinks()`
