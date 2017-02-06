@@ -122,94 +122,36 @@ system with a ton of practical functionality.
 You can find an up to date list here:
 <https://tech.yandex.com/translate/doc/dg/concepts/api-overview-docpage/>
 
-| Language         | Locale | Language           | Locale | Language  | Locale |
-|:-----------------|:------:|:-------------------|:------:|:----------|:------:|
-| Azerbaijan       |   az   | Spanish            |   es   | Cebuano   |  ceb   |
-| Albanian         |   sq   | Kazakh             |   kk   | Serbian   |   sr   |
-| Amharic          |   am   | Kannada            |   kn   | Sinhala   |   si   |
-| English          |   en   | Catalan            |   ca   | Slovakian |   sk   |
-| Arabic           |   ar   | Kyrgyz             |   ky   | Slovenian |   sl   |
-| Armenian         |   hy   | Chinese            |   zh   | Swahili   |   sw   |
-| Afrikaans        |   af   | Korean             |   ko   | Sundanese |   su   |
-| Basque           |   eu   | Xhosa              |   xh   | Tajik     |   tg   |
-| Bashkir          |   ba   | Latin              |   la   | Thai      |   th   |
-| Belarusian       |   be   | Latvian            |   lv   | Tagalog   |   tl   |
-| Bengali          |   bn   | Lithuanian         |   lt   | Tamil     |   ta   |
-| Bulgarian        |   bg   | Malagasy           |   mg   | Tatar     |   tt   |
-| Bosnian          |   bs   | Malay              |   ms   | Telugu    |   te   |
-| Welsh            |   cy   | Malayalam          |   ml   | Turkish   |   tr   |
-| Hungarian        |   hu   | Maltese            |   mt   | Udmurt    |  udm   |
-| Vietnamese       |   vi   | Macedonian         |   mk   | Uzbek     |   uz   |
-| Haitian (Creole) |   ht   | Maori              |   mi   | Ukrainian |   uk   |
-| Galician         |   gl   | Marathi            |   mr   | Urdu      |   ur   |
-| Dutch            |   nl   | Mari               |  mhr   | Finnish   |   fi   |
-| Hill Mari        |  mrj   | Mongolian          |   mn   | French    |   fr   |
-| Greek            |   el   | German             |   de   | Hindi     |   hi   |
-| Georgian         |   ka   | Nepali             |   ne   | Croatian  |   hr   |
-| Gujarati         |   gu   | Norwegian          |   no   | Czech     |   cs   |
-| Danish           |   da   | Punjabi            |   pa   | Swedish   |   sv   |
-| Hebrew           |   he   | Papiamento         |  pap   | Scottish  |   gd   |
-| Yiddish          |   yi   | Persian            |   fa   | Estonian  |   et   |
-| Indonesian       |   id   | Polish             |   pl   | Esperanto |   eo   |
-| Irish            |   ga   | Portuguese         |   pt   | Javanese  |   jv   |
-| Italian          |   it   | Romanian           |   ro   | Japanese  |   ja   |
-| Icelandic        |   is   | Russian            |   ru   |                   ||
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| Language         | Locale | Language   | Locale | Language  | Locale |
+|:-----------------|:------:|:-----------|:------:|:----------|:------:|
+| Azerbaijan       |   az   | Spanish    |   es   | Cebuano   |  ceb   |
+| Albanian         |   sq   | Kazakh     |   kk   | Serbian   |   sr   |
+| Amharic          |   am   | Kannada    |   kn   | Sinhala   |   si   |
+| English          |   en   | Catalan    |   ca   | Slovakian |   sk   |
+| Arabic           |   ar   | Kyrgyz     |   ky   | Slovenian |   sl   |
+| Armenian         |   hy   | Chinese    |   zh   | Swahili   |   sw   |
+| Afrikaans        |   af   | Korean     |   ko   | Sundanese |   su   |
+| Basque           |   eu   | Xhosa      |   xh   | Tajik     |   tg   |
+| Bashkir          |   ba   | Latin      |   la   | Thai      |   th   |
+| Belarusian       |   be   | Latvian    |   lv   | Tagalog   |   tl   |
+| Bengali          |   bn   | Lithuanian |   lt   | Tamil     |   ta   |
+| Bulgarian        |   bg   | Malagasy   |   mg   | Tatar     |   tt   |
+| Bosnian          |   bs   | Malay      |   ms   | Telugu    |   te   |
+| Welsh            |   cy   | Malayalam  |   ml   | Turkish   |   tr   |
+| Hungarian        |   hu   | Maltese    |   mt   | Udmurt    |  udm   |
+| Vietnamese       |   vi   | Macedonian |   mk   | Uzbek     |   uz   |
+| Haitian (Creole) |   ht   | Maori      |   mi   | Ukrainian |   uk   |
+| Galician         |   gl   | Marathi    |   mr   | Urdu      |   ur   |
+| Dutch            |   nl   | Mari       |  mhr   | Finnish   |   fi   |
+| Hill Mari        |  mrj   | Mongolian  |   mn   | French    |   fr   |
+| Greek            |   el   | German     |   de   | Hindi     |   hi   |
+| Georgian         |   ka   | Nepali     |   ne   | Croatian  |   hr   |
+| Gujarati         |   gu   | Norwegian  |   no   | Czech     |   cs   |
+| Danish           |   da   | Punjabi    |   pa   | Swedish   |   sv   |
+| Hebrew           |   he   | Papiamento |  pap   | Scottish  |   gd   |
+| Yiddish          |   yi   | Persian    |   fa   | Estonian  |   et   |
+| Indonesian       |   id   | Polish     |   pl   | Esperanto |   eo   |
+| Irish            |   ga   | Portuguese |   pt   | Javanese  |   jv   |
+| Italian          |   it   | Romanian   |   ro   | Japanese  |   ja   |
+| Icelandic        |   is   | Russian    |   ru   |                   ||
 
