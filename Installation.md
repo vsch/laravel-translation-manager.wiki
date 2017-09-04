@@ -32,7 +32,6 @@
         "scripts": {
             "post-install-cmd": [
                 "php artisan clear-compiled",
-                "php artisan optimize"
             ],
             "pre-update-cmd": [
                 "php artisan clear-compiled"
@@ -40,7 +39,6 @@
             "post-update-cmd": [
                 "php artisan ide-helper:generate",
                 "php artisan vendor:publish --provider=\"Vsch\\TranslationManager\\ManagerServiceProvider\" --tag=public --force",
-                "php artisan optimize"
             ],
             "post-root-package-install": [
                 "php -r \"copy('.env.example', '.env');\""
