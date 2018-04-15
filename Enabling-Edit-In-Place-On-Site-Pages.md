@@ -23,22 +23,21 @@ To allow this mode on your pages will require some support code in your views:
 2. Add the link in the header to Font Awesome in your master layout or view you wish to support
    in place editing:
 
-```php
+```blade
 @if(isInPlaceEditing(2))
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.4.0/css/font-awesome.min.css" rel='stylesheet'
-                type='text/css'>
-    @endif
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.4.0/css/font-awesome.min.css" rel='stylesheet' type='text/css'>
+@endif
 ```
-   
-3. You will need to add a link that will toggle the in place edit mode via the url:
+
+1. You will need to add a link that will toggle the in place edit mode via the url:
 
 ```php
 <a href="{{ url('/'.config('laravel-translation-manager.route')['prefix'].'/toggle-in-place-edit') }}">
     {{ noEditTrans('laravel-translation-manager::messages.in-place-edit') }}
     </a>
 ```
-   
-4. You will need to add the contents of the hidden `div` to your master layout via a call to a
+
+1. You will need to add the contents of the hidden `div` to your master layout via a call to a
    global helper function `getEditableLinks()` which includes both the button to display the
    hidden `div` and the `div` with the links.
 
@@ -54,8 +53,7 @@ To allow this mode on your pages will require some support code in your views:
    works for you by following the code of this function as an example.
 
    See:
-   [master.blade.php](https://github.com/vsch/laravel-translation-manager/blob/master/resources/views/layouts/master.blade.php#L32-L36)
-   [master.blade.php](../../blob/master/resources/views/layouts/master.blade.php#L32-L36)
+   [master.blade.php](../blob/master/resources/views/layouts/master.blade.php#L32-L36)
 
 :warning: The only translations that you will be able to edit are ones that were queried in the
 generated page before the call to the `getEditableLinksOnly()` or the `getEditableLinks()`
@@ -99,15 +97,15 @@ To allow this mode on your pages will require some support code in your views:
     {{ noEditTrans('laravel-translation-manager::messages.in-place-edit') }}
     </a>
 ```
-   
-3. The current edit in place state is stored in the session store but it is only restored if you
+
+1. The current edit in place state is stored in the session store but it is only restored if you
    call `\Lang::inPlaceEditing()` with no argument.
 
    You need to add a call to `\Lang::editInPlace()` somewhere in your middleware or service
    provider that is loaded before handling a request. That way this setting will be restored
    from the session store.
 
-4. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
+2. You will need to add supporting stylesheets and JS to you pages when in-place-edit mode is
    turned on. The meta part is needed to allow CSRF token handling for AJAX translation calls.
 
    In the page head:
@@ -119,8 +117,8 @@ To allow this mode on your pages will require some support code in your views:
         <link href="/vendor/laravel-translation-manager/css/translations.css" rel="stylesheet">
     @endif
 ```
-   
-   And at the bottom of the body with the rest of the scripts:
+
+And at the bottom of the body with the rest of the scripts:
 
 ```html
 @if(isInPlaceEditing(1))
@@ -129,8 +127,8 @@ To allow this mode on your pages will require some support code in your views:
         <script src="/vendor/laravel-translation-manager/js/translations.js"></script>
     @endif
 ```
-   
-5. All links that contain translations and need to support the in place edit need to be changed
+
+1. All links that contain translations and need to support the in place edit need to be changed
    since the in-place-edit mode changes the translation string to a link that opens the edit
    pop-up. A link cannot contain another link so the following changes need to be made:
 
@@ -139,43 +137,43 @@ To allow this mode on your pages will require some support code in your views:
 ```php
 <a href="/some-link">@lang('group.key')</a> 
 ```
-   
-   To (or its blade equivalent, make sure to use `{!! ifEditTrans(...) !!}` so as not to escape
-   the HTML returned by this function):
+
+To (or its blade equivalent, make sure to use `{!! ifEditTrans(...) !!}` so as not to escape the
+HTML returned by this function):
 
 ```blade
 {!! ifEditTrans('group.key') !!} 
     <a href="/some-link">{{noEditTrans('group.key')}}</a> 
 ```
-   
-   Similarly, you don't want links to be embedded in buttons and should use the `noEditTrans()`
-   for translating button labels and using `ifEditTrans()` to generate a link beside the button
-   for editing the button label's translation. This way the UI can still be navigated while
-   in-place-edit mode is on and the translation can be edited.
 
-   :warning: For embedding result of `trans()` or `choice()` you should use the php tags `<?=
-   ?>` or the blade unsafe html operator `{!! !!}` so that the HTML returned by these during
-   edit in place mode is not escaped. It is easier to use `@lang()` and `@choice()` instead.
+Similarly, you don't want links to be embedded in buttons and should use the `noEditTrans()` for
+translating button labels and using `ifEditTrans()` to generate a link beside the button for
+editing the button label's translation. This way the UI can still be navigated while
+in-place-edit mode is on and the translation can be edited.
 
-   For `noEditTrans()` you can use the safe HTML escaping clause of `{{ }}` since this function
-   always returns the translation string, even during edit in place mode.
+:warning: For embedding result of `trans()` or `choice()` you should use the php tags `<?= ?>`
+or the blade unsafe html operator `{!! !!}` so that the HTML returned by these during edit in
+place mode is not escaped. It is easier to use `@lang()` and `@choice()` instead.
 
-   The `noEditTrans()` function will always return the translation string regardless of the
-   in-place-edit mode. So all links in pages that can have this mode turned on should use this
-   function instead of `@lang()`
+For `noEditTrans()` you can use the safe HTML escaping clause of `{{ }}` since this function
+always returns the translation string, even during edit in place mode.
 
-   The `ifEditTrans()` function is only needed for those translations that you wish to be
-   editable within the page. By default the function will return a link wrapped in `<br>[]` so
-   it is identifiable as a translation link when in-place-edit is turned on and an empty string
-   when it is not.
+The `noEditTrans()` function will always return the translation string regardless of the
+in-place-edit mode. So all links in pages that can have this mode turned on should use this
+function instead of `@lang()`
 
-   You can include multiple `ifEditTrans()` with different parameters for all strings that you
-   will want to edit in the pages. This is also useful for translations that are not visible in
-   the page but you want to expose for editing.
+The `ifEditTrans()` function is only needed for those translations that you wish to be editable
+within the page. By default the function will return a link wrapped in `<br>[]` so it is
+identifiable as a translation link when in-place-edit is turned on and an empty string when it
+is not.
 
-   The `ifEditTrans()` takes the same parameters as `\Lang::trans()` with the addition of an
-   extra `$noWrap` boolean, which if true will not wrap the returned edit link in `<br>[]`. The
-   function is defined as:
+You can include multiple `ifEditTrans()` with different parameters for all strings that you will
+want to edit in the pages. This is also useful for translations that are not visible in the page
+but you want to expose for editing.
+
+The `ifEditTrans()` takes the same parameters as `\Lang::trans()` with the addition of an extra
+`$noWrap` boolean, which if true will not wrap the returned edit link in `<br>[]`. The function
+is defined as:
 
 ```php
 /**
@@ -198,13 +196,13 @@ To allow this mode on your pages will require some support code in your views:
         return '';
     }
 ```
-   
-6. Pop-up or drop-down menus can also have editable links but editing them will require two
+
+1. Pop-up or drop-down menus can also have editable links but editing them will require two
    clicks. First click to open the drop-down and click on the edit link. This will open the
    pop-up but close the drop down menu. Second click to open the drop down will show the menu
    with the edit pop up opened.
 
-7. After a translation is edited the group will need to be published before it will display in
+2. After a translation is edited the group will need to be published before it will display in
    the page, the same as if it was edited in the LTM Web UI.
 
    ![LTM Edit In Place](images/LTM-EditInPlace.gif)
