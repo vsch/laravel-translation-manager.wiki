@@ -17,6 +17,10 @@ system with a ton of practical functionality.
 
 ![Translation Manager Screenshot](wiki/images/ScreenShot_main.png)
 
+#### React App UI as an alternative to WebUI 
+
+![React_UI](images/React_UI.png)
+
 ## Table of Contents
 
 * [[Web Interface]]

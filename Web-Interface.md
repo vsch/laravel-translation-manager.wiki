@@ -12,6 +12,20 @@ configure it to do in-database publishing using the cache by seting the config f
 
 ![Screen Shot Main](images/ScreenShot_main.png)
 
+Or alternately you can use the React App UI, which is less cluttered, saves all working settings
+in the LTM database so you can continue where you left off and offers a better user experience.
+
+Everything in the WebUI is available in the react app with the exception of wild card key
+operations. The two interfaces share persistence of locales: current, translation, primary,
+display locales and database connection settings so you can easily have switch between the two.
+
+The accordion panels and non-collapsible dashboard view and mismatched translations are all
+available as user selectable, collapsible dashboards added to whatever main page you are on.
+Additionally, search now has its own page so you can switch groups while keeping the search
+results unchanged.
+
+![React_UI](images/React_UI.png)
+
 ### Database, Locales and Working Set
 
 ![Locale Interface](images/ScreenShot_locale_interface.png)
@@ -29,7 +43,7 @@ configure it to do in-database publishing using the cache by seting the config f
       the string you are editing.
    3. primary: the locale used to provide the source text and locale for translations. Also
       lists it as the first locale in the translation table.
-   
+
 3. toggle edit in place mode. The "Edit In Place" mode will allow you to edit all Translation
    Manager web interface translation strings right in the page.
 
@@ -45,7 +59,7 @@ configure it to do in-database publishing using the cache by seting the config f
    3. Reset Usage Info, select this option and press the `Set Usage Info` button to reset all
       usage information. This step was deliberately made unusual and requiring two steps so that
       you don't accidentally erase the usage information.
-   
+
    It is recommended that you don't make the decision solely on this mechanism to delete keys.
    It is simply a guidance not a definitive statement that the translation key is not used. It
    may only be used in some rare condition that no one encountered. However, it is a good start
