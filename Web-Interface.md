@@ -115,10 +115,18 @@ frequent operations.
    If the primary locale is a `choice()` format text then will attempt to create translated
    version of the same. For Russian it will generate 3 forms: singular, count of 2 and count of
    5\. For all other languages just two: singular and plural for count of 2.
+   
+   `:count ` prefix will be removed from the primary locale text before sending for translation
+   and restored after translation to eliminate translation algorithm from being confused by the
+   place holder text.
 
 4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will
-   convert the translation key text to singular|plural. When editing any other locales will
-   simply duplicate the entered text separated by | for manual editing.
+   convert the translation key text to singular|`:count` plural. When editing any other locales
+   will simply duplicate the entered text separated by | for manual editing with `:count ` added
+   as a prefix to plural form.
+
+   Once the entry has `|` will toggle the presence of `:count ` prefix in cycle: plurals
+   prefixed, all prefixed, none prefixed.
 
 5. Capitalize every word
 

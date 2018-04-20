@@ -5,12 +5,15 @@ mix to be able to find its asset files:
 
 Everything in the WebUI is available in the react app with the exception of wild card key
 operations. The two interfaces share persistence of locales: current, translation, primary,
-display locales and database connection settings so you can easily have switch between the two.
+display locales and database connection settings so you can easily switch between the two.
 
 The accordion panels and non-collapsible dashboard view and mismatched translations are all
 available as user selectable, collapsible dashboards added to whatever main page you are on.
-Additionally, search now has its own page so you can switch groups while keeping the search
-results unchanged.
+
+Search now has its own page so you can switch groups while keeping the search results unchanged,
+in addition to the `Search` button in `Suffixed Key Operation` dashboard which brings up the 
+search dialog. The dialog and the search page share data, update to one will be reflected in the
+other.
 
 ![React_UI](images/React_UI.png)
 
