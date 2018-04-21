@@ -64,6 +64,12 @@ results unchanged.
    It is simply a guidance not a definitive statement that the translation key is not used. It
    may only be used in some rare condition that no one encountered. However, it is a good start
    to investigate whether some cleanup is needed.
+   
+6. `Show Unpublished Site` / `Show Published Site` button toggles showing published or
+   unpublished translations for the current user. Use this to preview the site with changed
+   translations before publishing them. Until this setting is changed in LTM WebUI or
+   programmatically by calling `Translator::setShowUnpublished()` the site will show unpublished
+   translations.
 
 ### Edit In Place
 
@@ -121,12 +127,12 @@ frequent operations.
    place holder text.
 
 4. Generate plural forms for use in `\Lang::choice()`. When editing the primary locale will
-   convert the translation key text to singular|`:count` plural. When editing any other locales
-   will simply duplicate the entered text separated by | for manual editing with `:count ` added
+   convert the translation key text to `singular|:count plural`. When editing any other locales
+   will simply duplicate the entered text separated by `|` for manual editing with `:count ` added
    as a prefix to plural form.
 
-   Once the entry has `|` will toggle the presence of `:count ` prefix in cycle: plurals
-   prefixed, all prefixed, none prefixed.
+   Once the entry has `|` in the text, will toggle the presence of `:count ` prefix in cycle:
+   plurals prefixed, all prefixed, none prefixed.
 
 5. Capitalize every word
 
