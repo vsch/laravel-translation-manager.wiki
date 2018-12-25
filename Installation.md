@@ -41,7 +41,6 @@
                 "php artisan clear-compiled"
             ],
             "post-update-cmd": [
-                "php artisan ide-helper:generate",
                 "php artisan vendor:publish --provider=\"Vsch\\TranslationManager\\ManagerServiceProvider\" --tag=public --force"
             ],
             "post-root-package-install": [
