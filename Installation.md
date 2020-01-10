@@ -22,8 +22,8 @@
    ```
 
    Otherwise a future update, that needs new assets, will not work properly. composer does not
-   run post-update scripts of packages. 
-   
+   run post-update scripts of packages.
+
    :warning: React UI assets require that they are updated with every upgrade to make sure the
    React UI is in sync with the server code. It is highly recommended that you add publishing of
    public assets on upgrade.
@@ -158,22 +158,22 @@
          ],
      );
    ```
-   
+
    ###### React App Configuration
-   
+
    Starting with version 2.6.16, a react app is available for the LTM UI. Its URL is `/ui`
    appended to the above route URL. Mix manifest lines need to exist in order for mix to be able
    to find the application assets.
-   
+
    The configuration depends on whether you use mix on your project and whether you want to
    include compiled version of the LTM UI app or build them as part of your project. In all
    cases it is a matter of adding a few lines described in [[React App UI]].
-   
+
    :warning: A new migration was added to support persistence of user's app configuration
    options. Make sure you did not skip the
    [Publishing and running migrations](#publishing-and-running-migrations) step if you are
    upgrading.
-   
+
 8. 
    ##### Setting up user authorization
 
@@ -251,7 +251,7 @@
    definitions added in your application, probably in `app/Providers/AppServiceProvider.php`
 
 9. 
-   ##### Yandex assisted translations 
+   ##### Yandex assisted translations
 
    Assisted translations requires setting the `yandex_translator_key` to your Yandex API key in
    the `config/laravel-translation-manager.php` file, it is free to get and use. See:
@@ -283,7 +283,7 @@
     [[Modifying the default Views|Configuration#modifying-the-default-views]]
 
 12. 
-    ##### Markdown to HTML conversion   
+    ##### Markdown to HTML conversion
 
     This option can be used to automatically convert translations for keys with a given suffix
     to HTML and store the result for a key with the suffix removed. Can be used for translations
